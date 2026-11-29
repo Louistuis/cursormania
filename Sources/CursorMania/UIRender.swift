@@ -28,6 +28,17 @@ enum UIRender {
             win.orderFrontRegardless()
             print(win.windowNumber)
             fflush(stdout)
+            if args.contains("--shrink-fill") {
+                // Regression check for the 0.4.0 crash: a gradient drops to one colour
+                // while the maker is on screen.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    model.draft.style.fill = [RGBA(0xff5f6d), RGBA(0xffc371), RGBA(0x47cf73)]
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                    model.draft.style.fill = [model.draft.style.fill[0]]
+                    print("shrunk"); fflush(stdout)
+                }
+            }
             RunLoop.main.run(until: Date().addingTimeInterval(Double(CLI.value(args, "--hold") ?? "6") ?? 6))
             return 0
         case "--render-ui":

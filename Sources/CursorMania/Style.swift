@@ -191,7 +191,7 @@ struct CursorStyle: Codable, Hashable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let d = CursorStyle()
         shape = (try? c.decodeIfPresent(ArrowShape.self, forKey: .shape)) ?? d.shape
-        fill = (try? c.decodeIfPresent([RGBA].self, forKey: .fill)) ?? d.fill
+        fill = (try? c.decodeIfPresent([RGBA].self, forKey: .fill)).flatMap { $0.isEmpty ? nil : $0 } ?? d.fill
         angle = (try? c.decodeIfPresent(Double.self, forKey: .angle)) ?? d.angle
         outline = (try? c.decodeIfPresent(RGBA.self, forKey: .outline)) ?? d.outline
         outlineWidth = (try? c.decodeIfPresent(Double.self, forKey: .outlineWidth)) ?? d.outlineWidth

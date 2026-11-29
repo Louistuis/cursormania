@@ -199,7 +199,12 @@ private struct Steps: View {
                     HStack(spacing: 14) {
                         Text("your own").tight(12.5, .medium).foregroundStyle(DS.sub)
                         ForEach(s.fill.indices, id: \.self) { i in
-                            ColorPicker("", selection: Binding(get: { s.fill[i].color },
+                            ColorPicker("", selection: Binding(get: {
+                                // A picker can be asked for its colour once more right after a stop
+                                // was removed, so never index past the end.
+                                let f = s.fill
+                                return (i < f.count ? f[i] : f.last ?? .black).color
+                            },
                                                                set: { c in set { st in if i < st.fill.count { st.fill[i] = RGBA(NSColor(c)) } } }), supportsOpacity: true)
                                 .labelsHidden()
                         }
