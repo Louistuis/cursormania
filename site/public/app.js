@@ -131,3 +131,28 @@
     render();
   });
 })();
+
+// Cursor packs: the open-source library the app downloads from.
+(() => {
+  const grid = document.getElementById("packs-grid");
+  if (!grid) return;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  fetch("/packs/index.json").then((r) => r.json()).then(({ packs }) => {
+    const count = document.getElementById("packs-count");
+    if (count) count.textContent = `${packs.length} cursor packs`;
+    let shown = 12;
+    const render = () => {
+      grid.innerHTML = packs.slice(0, shown).map((p) => `<a class="pack" href="${esc(p.source)}" target="_blank" rel="noopener" title="${esc(p.name)} by ${esc(p.author)}, ${esc(p.license)}">
+        <div class="win ${p.tone === "light" ? "dark" : ""}"><div class="bar"><b>${esc(p.name)}</b></div><div class="stage"><img src="/${esc(p.card || p.preview)}" alt="${esc(p.name)} cursors" loading="lazy"></div></div>
+        <div class="meta"><span>${esc(p.author.toLowerCase())}</span><span>${esc(p.license)}</span></div></a>`).join("");
+      if (shown < packs.length) {
+        const b = document.createElement("button");
+        b.className = "pill pearl more"; b.innerHTML = `<span>show all ${packs.length}</span>`;
+        b.addEventListener("click", () => { shown = packs.length; render(); });
+        grid.append(b);
+      }
+    };
+    render();
+  }).catch(() => { grid.closest("section")?.remove(); });
+})();
+

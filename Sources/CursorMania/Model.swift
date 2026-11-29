@@ -17,7 +17,7 @@ enum ThemeStore {
 }
 
 enum Page: String, CaseIterable, Identifiable {
-    case browse, create, mine
+    case browse, packs, create, mine
     var id: String { rawValue }
 }
 
@@ -36,7 +36,7 @@ enum Section: Hashable {
 final class AppModel: ObservableObject {
     static let shared = AppModel()
     /// Off for renders and screenshots, so they never touch the user's settings.
-    static var persist = true
+    nonisolated(unsafe) static var persist = true
 
     @Published var activeID: String? { didSet { if Self.persist { UserDefaults.standard.set(activeID, forKey: "active") } } }
     @Published var size: Double { didSet { if Self.persist { UserDefaults.standard.set(size, forKey: "size"); scheduleSizeApply() } } }
@@ -49,6 +49,13 @@ final class AppModel: ObservableObject {
     @Published var showStates = false
     @Published var launchAtLogin: Bool = SMAppService.mainApp.status == .enabled
     @Published var toast: String?
+
+    // Capes: the pack library, capes opened from disk, and Mousecape's.
+    @Published var capes: [CapeItem] = CapeStore.scan()
+    @Published var library: [PackEntry] = PackLibrary.cached()
+    @Published var libraryState: PackLibrary.State = .idle
+    @Published var downloading: Set<String> = []
+    @Published var family: String? = nil
 
     // The maker.
     @Published var draft: CursorTheme = AppModel.newDraft() { didSet { if draft != oldValue { scheduleLiveTry() } } }
@@ -70,6 +77,9 @@ final class AppModel: ObservableObject {
 
     var allThemes: [CursorTheme] { Catalog.themes + custom }
     var active: CursorTheme? { allThemes.first { $0.id == activeID } }
+    var activeCape: CapeItem? { capes.first { $0.id == activeID } }
+    var isWearing: Bool { active != nil || activeCape != nil }
+    var wearingName: String? { active?.name ?? activeCape?.name }
 
     var visibleThemes: [CursorTheme] {
         var list: [CursorTheme]
@@ -100,15 +110,126 @@ final class AppModel: ObservableObject {
     func apply(_ theme: CursorTheme) {
         withAnimation(DS.softSpring) { activeID = theme.id }
         applying = true
-        engine.applyAsync(theme.style, userScale: size) { [weak self] ok in
-            guard let self else { return }
-            self.applying = false
-            self.flash(ok ? "\(theme.name.lowercased()) is on" : "macOS refused the cursor, try again")
-            if ok, Self.persist, !UserDefaults.standard.bool(forKey: "askedLogin") {
-                UserDefaults.standard.set(true, forKey: "askedLogin")
-                self.setLaunchAtLogin(true)
+        engine.applyAsync(theme.style, userScale: size) { [weak self] ok in self?.applied(ok, theme.name) }
+    }
+
+    private func applied(_ ok: Bool, _ name: String) {
+        applying = false
+        flash(ok ? "\(name.lowercased()) is on" : "macOS refused the cursor, try again")
+        if ok, Self.persist, !UserDefaults.standard.bool(forKey: "askedLogin") {
+            UserDefaults.standard.set(true, forKey: "askedLogin")
+            setLaunchAtLogin(true)
+        }
+    }
+
+    // MARK: Capes
+
+    func wear(_ item: CapeItem) {
+        guard let cape = CapeCache.shared.cape(item.url) else { flash("that cape couldn't be read"); return }
+        withAnimation(DS.softSpring) { activeID = item.id }
+        applying = true
+        engine.applyAsync(cape: cape, userScale: size) { [weak self] ok in self?.applied(ok, item.name) }
+    }
+
+    func installed(_ p: PackEntry) -> CapeItem? { capes.first { $0.key == "pack-\(p.id)" } }
+
+    /// Downloads a library pack the first time, then wears it.
+    func wear(pack p: PackEntry) {
+        if let item = installed(p) { wear(item); return }
+        guard !downloading.contains(p.id) else { return }
+        withAnimation(DS.spring) { _ = downloading.insert(p.id) }
+        Task { [weak self] in
+            do {
+                let data = try await PackLibrary.download(p)
+                guard let self else { return }
+                _ = try CapeStore.save(data, key: "pack-\(p.id)", name: p.name, author: p.author, origin: .library)
+                self.capes = CapeStore.scan()
+                withAnimation(DS.spring) { _ = self.downloading.remove(p.id) }
+                if let item = self.installed(p) { self.wear(item) }
+            } catch {
+                guard let self else { return }
+                withAnimation(DS.spring) { _ = self.downloading.remove(p.id) }
+                self.flash("couldn't download \(p.name). check your connection")
             }
         }
+    }
+
+    func loadLibrary(force: Bool = false) {
+        if libraryState == .loading || (libraryState == .loaded && !force) { return }
+        libraryState = .loading
+        Task { [weak self] in
+            do {
+                let packs = try await PackLibrary.fetch()
+                guard let self else { return }
+                withAnimation(DS.softSpring) { self.library = packs; self.libraryState = .loaded }
+            } catch {
+                self?.libraryState = .failed
+            }
+        }
+    }
+
+    var families: [String] {
+        var seen = Set<String>()
+        return library.map(\.family).filter { seen.insert($0).inserted }
+    }
+
+    /// Opens .cape files (from a drop, the open panel or a double-click in Finder).
+    func importCapes(_ urls: [URL], wear: Bool = true) {
+        var last: CapeItem?
+        var failed = 0
+        for url in urls where url.pathExtension.lowercased() == "cape" {
+            do {
+                let data = try Data(contentsOf: url)
+                let cape = try CapeFile.parse(data, fallbackName: url.deletingPathExtension().lastPathComponent)
+                let key = "import-" + CapeStore.slug(cape.identifier.isEmpty ? cape.name : cape.identifier)
+                _ = try CapeStore.save(data, key: key, name: cape.name, author: cape.author, origin: .imported)
+                CapeCache.shared.forget(CapeStore.dir.appendingPathComponent(key).appendingPathExtension("cape"))
+                capes = CapeStore.scan()
+                last = capes.first { $0.key == key }
+            } catch {
+                failed += 1
+                flash("\(url.lastPathComponent): \((error as? LocalizedError)?.errorDescription ?? "couldn't open it")")
+            }
+        }
+        if let last {
+            withAnimation(DS.softSpring) { page = .packs }
+            if wear { self.wear(last) } else if failed == 0 { flash("\(last.name.lowercased()) added") }
+        }
+    }
+
+    func openCapePanel() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.init(filenameExtension: "cape") ?? .data]
+        panel.allowsMultipleSelection = true
+        panel.message = "pick one or more .cape files"
+        panel.prompt = "wear"
+        if panel.runModal() == .OK { importCapes(panel.urls) }
+    }
+
+    func deleteCape(_ item: CapeItem) {
+        if activeID == item.id { restore() }
+        CapeStore.remove(item)
+        CapeCache.shared.forget(item.url)
+        withAnimation(DS.spring) { capes = CapeStore.scan() }
+    }
+
+    /// Saves any look as a .cape, which Mousecape and CursorMania both open.
+    func exportCape(_ theme: CursorTheme) {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.init(filenameExtension: "cape") ?? .data]
+        panel.nameFieldStringValue = "\(theme.name.lowercased()).cape"
+        panel.message = "a .cape works in cursormania and in mousecape"
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        DispatchQueue.global(qos: .userInitiated).async {
+            let ok = (try? CapeFile.from(theme).data()?.write(to: url, options: .atomic)) != nil
+            DispatchQueue.main.async { self.flash(ok ? "saved \(url.lastPathComponent)" : "couldn't save the cape") }
+        }
+    }
+
+    /// Applies whatever is being worn again, at the current size.
+    private func reapplyActive() {
+        if let t = active { engine.applyAsync(t.style, userScale: size) }
+        else if let c = activeCape, let cape = CapeCache.shared.cape(c.url) { engine.applyAsync(cape: cape, userScale: size) }
     }
 
     func restore() {
@@ -116,10 +237,7 @@ final class AppModel: ObservableObject {
         engine.restoreAsync { [weak self] in self?.flash("back to the macOS cursor") }
     }
 
-    func reapplySaved() {
-        guard let t = active else { return }
-        engine.applyAsync(t.style, userScale: size)
-    }
+    func reapplySaved() { reapplyActive() }
 
     func toggleFavorite(_ t: CursorTheme) {
         withAnimation(DS.spring) {
@@ -172,14 +290,16 @@ final class AppModel: ObservableObject {
 
     func surprise() {
         var s = CursorStyle()
-        let bodies: [ArrowShape] = [.classic, .round, .chunky, .sleek, .needle, .dart, .triangle, .pin, .dot, .ring]
+        let bodies: [ArrowShape] = [.classic, .round, .chunky, .sleek, .needle, .dart, .triangle, .pin, .dot, .ring,
+                                    .tahoe, .tahoe, .swoosh, .swoosh, .kite, .blade, .drop, .heart, .star, .gem, .bubble, .feather, .plane, .rocket, .ghost]
         s.shape = bodies.randomElement()!
         if Bool.random() {
             s.fill = [RGBA((Catalog.colors + Catalog.pastels).randomElement()!.1)]
         } else {
             s.fill = Catalog.gradients.randomElement()!.1.map { RGBA($0) }
         }
-        let finishes: [Finish] = [.flat, .flat, .gloss, .gloss, .bevel, .chrome, .holo, .stripes, .dots, .glitter, .carbon, .hollow]
+        let finishes: [Finish] = [.flat, .flat, .gloss, .gloss, .bevel, .chrome, .holo, .stripes, .dots, .glitter, .carbon, .hollow,
+                                  .frost, .neon, .jelly, .jelly, .pearl, .brushed, .foil, .marble, .wood, .denim, .halftone, .aurora]
         s.finish = finishes.randomElement()!
         s.angle = [90, 120, 45, 135].randomElement()!
         s.accent = s.fill[0].luminance > 0.75 ? s.fill[0].mix(.black, 0.4) : s.fill[0]
@@ -187,7 +307,11 @@ final class AppModel: ObservableObject {
         s.outline = lum > 0.7 ? RGBA(0x1d1d1f) : .white
         s.outlineWidth = lum > 0.7 ? 1.1 : 1.3
         if Int.random(in: 0..<6) == 0 { s.glow = s.fill[0].alpha(0.9); s.shadow = 0 }
-        if Int.random(in: 0..<7) == 0 { s.motion = [.hue, .pulse, .shimmer, .breathe].randomElement()! }
+        if Int.random(in: 0..<5) == 0 { s.tilt = [-15, -30, 8].randomElement()! }
+        if Int.random(in: 0..<6) == 0, s.shape.takesCorners { s.corners = [0, 1].randomElement()! }
+        if s.shape == .block || Int.random(in: 0..<8) == 0 { s.depth = 2 }
+        if Int.random(in: 0..<10) == 0 { s.rim2 = lum > 0.7 ? .white : RGBA(0x111111) }
+        if Int.random(in: 0..<7) == 0 { s.motion = [.hue, .pulse, .shimmer, .breathe, .spin, .glint, .wobble, .rim].randomElement()! }
         withAnimation(DS.spring) { draft.style = s }
     }
 
@@ -210,7 +334,7 @@ final class AppModel: ObservableObject {
         liveTask?.cancel()
         guard liveDirty else { return }
         liveDirty = false
-        if let t = active { engine.applyAsync(t.style, userScale: size) } else { engine.restoreAsync() }
+        if isWearing { reapplyActive() } else { engine.restoreAsync() }
     }
 
     // MARK: Settings
@@ -228,8 +352,8 @@ final class AppModel: ObservableObject {
         sizeTask?.cancel()
         sizeTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 140_000_000)
-            guard !Task.isCancelled, let self, let t = self.active else { return }
-            self.engine.applyAsync(t.style, userScale: self.size)
+            guard !Task.isCancelled, let self else { return }
+            self.reapplyActive()
         }
     }
 

@@ -40,6 +40,56 @@ final class CursorEngine {
         return ok
     }
 
+    /// Wears a cape. Every role the cape has goes on under all of its names (so a
+    /// Mousecape cape also covers Tahoe's new arrow and I-beam names); the roles it
+    /// lacks go back to the stock macOS cursors instead of keeping the last look.
+    @discardableResult
+    func apply(cape: CapeFile, userScale: Double) -> Bool {
+        guard api.isAvailable else { return false }
+        saveOriginalsIfNeeded()
+        api.unregisterAll()
+        for i in 0...45 { api.coreSet(Int32(i)) }
+        if let saved = loadOriginals() {
+            for (name, set) in saved where name.hasPrefix("com.apple.coregraphics.") { api.register(name, set) }
+        }
+        var ok = true, any = false
+        var done = Set<String>()
+        for role in CursorRole.all {
+            guard var set = cape.set(for: role) else { continue }
+            set = Self.scaled(set, userScale)
+            for name in role.names {
+                done.insert(name)
+                if api.register(name, set) { any = true } else { ok = false }
+            }
+        }
+        // Names the roles don't know about still go on as the cape has them.
+        for (name, set) in cape.cursors where !done.contains(name) {
+            if api.register(name, Self.scaled(set, userScale)) { any = true }
+        }
+        api.dockOverride(true)
+        api.refresh()
+        nudgePointer()
+        UserDefaults.standard.set(true, forKey: appliedKey)
+        return ok && any
+    }
+
+    func applyAsync(cape: CapeFile, userScale: Double, done: ((Bool) -> Void)? = nil) {
+        queue.async {
+            let ok = self.apply(cape: cape, userScale: userScale)
+            if let done { DispatchQueue.main.async { done(ok) } }
+        }
+    }
+
+    /// Bigger or smaller on screen without new pictures: WindowServer picks the
+    /// sharpest representation for the new point size.
+    static func scaled(_ set: CursorImageSet, _ k: Double) -> CursorImageSet {
+        guard abs(k - 1) > 0.001 else { return set }
+        var s = set
+        s.size = CGSize(width: set.size.width * k, height: set.size.height * k)
+        s.hotspot = CGPoint(x: set.hotspot.x * k, y: set.hotspot.y * k)
+        return s
+    }
+
     func applyAsync(_ style: CursorStyle, userScale: Double, done: ((Bool) -> Void)? = nil) {
         queue.async {
             let ok = self.apply(style, userScale: userScale)

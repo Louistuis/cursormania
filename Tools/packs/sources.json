@@ -1,0 +1,1581 @@
+{
+  "families": [
+    {
+      "family": "bibata",
+      "title": "Bibata",
+      "author": "Abdulkaiz Khatri (ful1e5)",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/ful1e5/Bibata_Cursor",
+      "version": "v2.0.7",
+      "source_at": "https://github.com/ful1e5/Bibata_Cursor/tree/v2.0.7",
+      "downloads": [
+        {
+          "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Amber.tar.xz",
+          "file": "Bibata-Modern-Amber.tar.xz",
+          "sha256": "58b7ac00ed3cb45acb6b917cb9807a553873f1cca5c91348c4abaebe638e5884"
+        },
+        {
+          "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic.tar.xz",
+          "file": "Bibata-Modern-Classic.tar.xz",
+          "sha256": "7d3495864e5bbef02f5e77de760b2905903b63c71495a78ef6306d19a3b556d8"
+        },
+        {
+          "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Ice.tar.xz",
+          "file": "Bibata-Modern-Ice.tar.xz",
+          "sha256": "a68cae60c4dc706350e194ebc91c5fe48bc7bc9d59e119555834a2a7ee5078ef"
+        },
+        {
+          "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Amber.tar.xz",
+          "file": "Bibata-Original-Amber.tar.xz",
+          "sha256": "989701009bff90d6ff63f611e7e7c986bdec1850f3852d0fad3d16b483936ea3"
+        },
+        {
+          "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Classic.tar.xz",
+          "file": "Bibata-Original-Classic.tar.xz",
+          "sha256": "158b2e7e1b7f6d0eec1af80a93172960dd083b652fef7589575ee984673cc468"
+        },
+        {
+          "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Ice.tar.xz",
+          "file": "Bibata-Original-Ice.tar.xz",
+          "sha256": "c96ec7515179cadcefa30f7aefd449830e4e0ab878ee13afbc96aa5906692916"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ful1e5/Bibata_Cursor/v2.0.7/LICENSE",
+          "file": "bibata-v2.0.7-LICENSE",
+          "sha256": "fe92c7ac268ce17193b98298336d3793a843a94eba9efc7ad112f9f48ad9b214"
+        }
+      ],
+      "license_files": [
+        "bibata-v2.0.7-LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "bibata-modern-classic",
+          "name": "bibata modern classic",
+          "kind": "xcursor",
+          "xcursor": "Bibata-Modern-Classic.tar.xz:Bibata-Modern-Classic/cursors"
+        },
+        {
+          "id": "bibata-modern-ice",
+          "name": "bibata modern ice",
+          "kind": "xcursor",
+          "xcursor": "Bibata-Modern-Ice.tar.xz:Bibata-Modern-Ice/cursors"
+        },
+        {
+          "id": "bibata-modern-amber",
+          "name": "bibata modern amber",
+          "kind": "xcursor",
+          "xcursor": "Bibata-Modern-Amber.tar.xz:Bibata-Modern-Amber/cursors"
+        },
+        {
+          "id": "bibata-original-classic",
+          "name": "bibata original classic",
+          "kind": "xcursor",
+          "xcursor": "Bibata-Original-Classic.tar.xz:Bibata-Original-Classic/cursors"
+        },
+        {
+          "id": "bibata-original-ice",
+          "name": "bibata original ice",
+          "kind": "xcursor",
+          "xcursor": "Bibata-Original-Ice.tar.xz:Bibata-Original-Ice/cursors"
+        },
+        {
+          "id": "bibata-original-amber",
+          "name": "bibata original amber",
+          "kind": "xcursor",
+          "xcursor": "Bibata-Original-Amber.tar.xz:Bibata-Original-Amber/cursors"
+        }
+      ]
+    },
+    {
+      "family": "fuchsia",
+      "title": "Fuchsia",
+      "author": "Abdulkaiz Khatri (ful1e5)",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/ful1e5/Fuchsia-Cursor",
+      "version": "v2.0.1",
+      "source_at": "https://github.com/ful1e5/Fuchsia-Cursor/tree/v2.0.1",
+      "downloads": [
+        {
+          "url": "https://github.com/ful1e5/Fuchsia-Cursor/releases/download/v2.0.1/fuchsia-all.tar.xz",
+          "file": "fuchsia-all.tar.xz",
+          "sha256": "23abeed5a204a8218631f907009e521d4be05fbeb34ef1303a51c445b03d3df4"
+        }
+      ],
+      "license_files": [
+        "fuchsia-all.tar.xz:LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "fuchsia",
+          "name": "fuchsia",
+          "kind": "xcursor",
+          "xcursor": "fuchsia-all.tar.xz:Fuchsia/cursors"
+        },
+        {
+          "id": "fuchsia-pop",
+          "name": "fuchsia pop",
+          "kind": "xcursor",
+          "xcursor": "fuchsia-all.tar.xz:Fuchsia-Pop/cursors"
+        },
+        {
+          "id": "fuchsia-red",
+          "name": "fuchsia red",
+          "kind": "xcursor",
+          "xcursor": "fuchsia-all.tar.xz:Fuchsia-Red/cursors"
+        },
+        {
+          "id": "fuchsia-amber",
+          "name": "fuchsia amber",
+          "kind": "xcursor",
+          "xcursor": "fuchsia-all.tar.xz:Fuchsia-Amber/cursors"
+        }
+      ]
+    },
+    {
+      "family": "googledot",
+      "title": "Google Dot",
+      "author": "Abdulkaiz Khatri (ful1e5)",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/ful1e5/Google_Cursor",
+      "version": "v2.0.0",
+      "source_at": "https://github.com/ful1e5/Google_Cursor/tree/v2.0.0",
+      "downloads": [
+        {
+          "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-Blue.tar.gz",
+          "file": "GoogleDot-Blue.tar.gz",
+          "sha256": "55cfacf39c71d4a1668c1fe6be7c1a5d138f9f68e08df0cea96af4e2422f729d"
+        },
+        {
+          "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-Black.tar.gz",
+          "file": "GoogleDot-Black.tar.gz",
+          "sha256": "f9d84dccabfac08626a1a48cdbc4af909154988f3d66d39013a844fcafbd00e3"
+        },
+        {
+          "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-Red.tar.gz",
+          "file": "GoogleDot-Red.tar.gz",
+          "sha256": "2db37d92d2fd0e9b6144c6560e29f61189c4c96cefd41f2f5b1d440a1befd50d"
+        },
+        {
+          "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-White.tar.gz",
+          "file": "GoogleDot-White.tar.gz",
+          "sha256": "cd369380d6d597fdee01fc72981109bf61933db96efc3b27b49dc88763b3cdb0"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ful1e5/Google_Cursor/v2.0.0/LICENSE",
+          "file": "googledot-v2.0.0-LICENSE",
+          "sha256": "531a305ab4aa44f8f78bc0b959f8060517c547e51576629300c6f67c325ec5af"
+        }
+      ],
+      "license_files": [
+        "googledot-v2.0.0-LICENSE"
+      ],
+      "notes": "Drawn by ful1e5 as an open-source theme inspired by Google's ChromeOS cursors no Google image files are used.",
+      "variants": [
+        {
+          "id": "googledot-blue",
+          "name": "google dot blue",
+          "kind": "xcursor",
+          "xcursor": "GoogleDot-Blue.tar.gz:GoogleDot-Blue/cursors"
+        },
+        {
+          "id": "googledot-black",
+          "name": "google dot black",
+          "kind": "xcursor",
+          "xcursor": "GoogleDot-Black.tar.gz:GoogleDot-Black/cursors"
+        },
+        {
+          "id": "googledot-red",
+          "name": "google dot red",
+          "kind": "xcursor",
+          "xcursor": "GoogleDot-Red.tar.gz:GoogleDot-Red/cursors"
+        },
+        {
+          "id": "googledot-white",
+          "name": "google dot white",
+          "kind": "xcursor",
+          "xcursor": "GoogleDot-White.tar.gz:GoogleDot-White/cursors"
+        }
+      ]
+    },
+    {
+      "family": "banana",
+      "title": "Banana",
+      "author": "Abdulkaiz Khatri (ful1e5)",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/ful1e5/banana-cursor",
+      "version": "v2.0.0",
+      "source_at": "https://github.com/ful1e5/banana-cursor/tree/v2.0.0",
+      "downloads": [
+        {
+          "url": "https://github.com/ful1e5/banana-cursor/releases/download/v2.0.0/banana-all.tar.xz",
+          "file": "banana-all.tar.xz",
+          "sha256": "9ad7afa7d005da895393565241acde9064c65f185b2b49692d2ed13fe29de734"
+        }
+      ],
+      "license_files": [
+        "banana-all.tar.xz:LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "banana",
+          "name": "banana",
+          "kind": "xcursor",
+          "xcursor": "banana-all.tar.xz:Banana/cursors",
+          "tone": "color"
+        },
+        {
+          "id": "banana-blue",
+          "name": "banana blue",
+          "kind": "xcursor",
+          "xcursor": "banana-all.tar.xz:Banana-Blue/cursors",
+          "tone": "color"
+        },
+        {
+          "id": "banana-green",
+          "name": "banana green",
+          "kind": "xcursor",
+          "xcursor": "banana-all.tar.xz:Banana-Green/cursors",
+          "tone": "color"
+        },
+        {
+          "id": "banana-red",
+          "name": "banana red",
+          "kind": "xcursor",
+          "xcursor": "banana-all.tar.xz:Banana-Red/cursors",
+          "tone": "color"
+        }
+      ]
+    },
+    {
+      "family": "xcursor-pro",
+      "title": "XCursor Pro",
+      "author": "Abdulkaiz Khatri (ful1e5)",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/ful1e5/XCursor-pro",
+      "version": "v2.0.2",
+      "source_at": "https://github.com/ful1e5/XCursor-pro/tree/v2.0.2",
+      "downloads": [
+        {
+          "url": "https://github.com/ful1e5/XCursor-pro/releases/download/v2.0.2/xcursor-pro-all.tar.xz",
+          "file": "xcursor-pro-all.tar.xz",
+          "sha256": "9e054c071c9d76bad52908d9233e16a727d2752ed54ceda616bbfe65bac01376"
+        }
+      ],
+      "license_files": [
+        "xcursor-pro-all.tar.xz:LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "xcursor-pro-dark",
+          "name": "xcursor pro dark",
+          "kind": "xcursor",
+          "xcursor": "xcursor-pro-all.tar.xz:XCursor-Pro-Dark/cursors"
+        },
+        {
+          "id": "xcursor-pro-light",
+          "name": "xcursor pro light",
+          "kind": "xcursor",
+          "xcursor": "xcursor-pro-all.tar.xz:XCursor-Pro-Light/cursors"
+        },
+        {
+          "id": "xcursor-pro-red",
+          "name": "xcursor pro red",
+          "kind": "xcursor",
+          "xcursor": "xcursor-pro-all.tar.xz:XCursor-Pro-Red/cursors"
+        }
+      ]
+    },
+    {
+      "family": "phinger",
+      "title": "phinger",
+      "author": "Philipp Schaffrath (phisch)",
+      "license": "CC-BY-SA-4.0",
+      "source": "https://github.com/phisch/phinger-cursors",
+      "version": "v2.2",
+      "source_at": "https://github.com/phisch/phinger-cursors/tree/v2.2",
+      "downloads": [
+        {
+          "url": "https://github.com/phisch/phinger-cursors/releases/download/v2.2/phinger-cursors-variants.tar.bz2",
+          "file": "phinger-cursors-variants-v2.2.tar.bz2",
+          "sha256": "46d4cfc30a38c19cada3339027b5a78f7b0bf74f3220eba7001c4fdd9d5a6e56"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/phisch/phinger-cursors/v2.2/LICENSE",
+          "file": "phinger-v2.2-LICENSE",
+          "sha256": "87a816969906840bf7af8d4d01cdfad4741b18946365e1f286007935509f2edb"
+        }
+      ],
+      "license_files": [
+        "phinger-v2.2-LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "phinger-dark",
+          "name": "phinger dark",
+          "kind": "xcursor",
+          "xcursor": "phinger-cursors-variants-v2.2.tar.bz2:phinger-cursors-dark/cursors",
+          "svg": "phinger-cursors-variants-v2.2.tar.bz2:phinger-cursors-dark/cursors_scalable"
+        },
+        {
+          "id": "phinger-light",
+          "name": "phinger light",
+          "kind": "xcursor",
+          "xcursor": "phinger-cursors-variants-v2.2.tar.bz2:phinger-cursors-light/cursors",
+          "svg": "phinger-cursors-variants-v2.2.tar.bz2:phinger-cursors-light/cursors_scalable"
+        }
+      ]
+    },
+    {
+      "family": "breeze",
+      "title": "Breeze",
+      "author": "Ken Vermette and the KDE community",
+      "license": "LGPL-3.0-or-later",
+      "source": "https://invent.kde.org/plasma/breeze",
+      "version": "v6.8.3",
+      "source_at": "https://invent.kde.org/plasma/breeze/-/tree/v6.8.3/cursors",
+      "downloads": [
+        {
+          "url": "https://invent.kde.org/plasma/breeze/-/archive/v6.8.3/breeze-v6.8.3.tar.gz?path=cursors",
+          "file": "breeze-v6.8.3-cursors.tar.gz",
+          "sha256": "37f83373ecfde1501f461578d858be5cc80af0a7d545b64bd82c8cf33130a41e"
+        }
+      ],
+      "license_files": [
+        "breeze-v6.8.3-cursors.tar.gz:breeze-v6.8.3-cursors/cursors/Breeze/COPYING-ICONS"
+      ],
+      "notes": "The cursor folders ship COPYING-ICONS (LGPL-3.0-or-later, with KDE's clarification that SVG is the source form).",
+      "variants": [
+        {
+          "id": "breeze",
+          "name": "breeze",
+          "kind": "xcursor",
+          "xcursor": "breeze-v6.8.3-cursors.tar.gz:breeze-v6.8.3-cursors/cursors/Breeze/Breeze/cursors",
+          "svg": "breeze-v6.8.3-cursors.tar.gz:breeze-v6.8.3-cursors/cursors/Breeze/Breeze/cursors_scalable"
+        },
+        {
+          "id": "breeze-light",
+          "name": "breeze light",
+          "kind": "xcursor",
+          "xcursor": "breeze-v6.8.3-cursors.tar.gz:breeze-v6.8.3-cursors/cursors/Breeze_Light/Breeze_Light/cursors",
+          "svg": "breeze-v6.8.3-cursors.tar.gz:breeze-v6.8.3-cursors/cursors/Breeze_Light/Breeze_Light/cursors_scalable"
+        }
+      ]
+    },
+    {
+      "family": "adwaita",
+      "title": "Adwaita",
+      "author": "GNOME Project",
+      "license": "LGPL-3.0-only OR CC-BY-SA-3.0",
+      "source": "https://gitlab.gnome.org/GNOME/adwaita-icon-theme",
+      "version": "51.0",
+      "source_at": "https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/tree/51.0/Adwaita/cursors",
+      "downloads": [
+        {
+          "url": "https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/archive/51.0/adwaita-icon-theme-51.0.tar.gz?path=Adwaita/cursors",
+          "file": "adwaita-icon-theme-51.0-cursors.tar.gz",
+          "sha256": "f7abcc925405023ed497e8c1234061e979f69f59ac798efeb74ee1b1d5dac936"
+        },
+        {
+          "url": "https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/51.0/COPYING",
+          "file": "adwaita-51.0-COPYING",
+          "sha256": "51f83b2b4e9ed2beebc9b8eed2ecad29314a58ed8c5184b22ad8f9df703d3ce5"
+        },
+        {
+          "url": "https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/51.0/COPYING_LGPL",
+          "file": "adwaita-51.0-COPYING_LGPL",
+          "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+        },
+        {
+          "url": "https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/51.0/COPYING_CCBYSA3",
+          "file": "adwaita-51.0-COPYING_CCBYSA3",
+          "sha256": "207fe75c396c0ae197c57d42c727163428b6667d98cef3644e41c6f1afe1895f"
+        }
+      ],
+      "license_files": [
+        "adwaita-51.0-COPYING",
+        "adwaita-51.0-COPYING_CCBYSA3",
+        "adwaita-51.0-COPYING_LGPL"
+      ],
+      "variants": [
+        {
+          "id": "adwaita",
+          "name": "adwaita",
+          "kind": "xcursor",
+          "xcursor": "adwaita-icon-theme-51.0-cursors.tar.gz:adwaita-icon-theme-51.0-Adwaita-cursors/Adwaita/cursors"
+        }
+      ]
+    },
+    {
+      "family": "dmz",
+      "title": "Vanilla DMZ",
+      "author": "Jakub Steiner / Novell, Inc. (openSUSE artwork)",
+      "license": "CC-BY-SA-3.0",
+      "source": "https://salsa.debian.org/debian/dmz-cursor-theme",
+      "version": "0.4.5.3",
+      "source_at": "https://deb.debian.org/debian/pool/main/d/dmz-cursor-theme/dmz-cursor-theme_0.4.5.3.tar.xz",
+      "downloads": [
+        {
+          "url": "https://deb.debian.org/debian/pool/main/d/dmz-cursor-theme/dmz-cursor-theme_0.4.5.3.tar.xz",
+          "file": "dmz-cursor-theme_0.4.5.3.tar.xz",
+          "sha256": "bdf2f68e0da6697dd092e0c0c92129e5cedeffc49fc97804cbf0f29f3dbaa560"
+        }
+      ],
+      "license_files": [
+        "dmz-cursor-theme_0.4.5.3.tar.xz:dmz-cursor-theme-0.4.5.3/debian/copyright"
+      ],
+      "notes": "The original upstream (gitorious openSUSE art) is gone; Debian's source package is the maintained copy. Built from its PNGs and xcursorgen configs.",
+      "variants": [
+        {
+          "id": "dmz-white",
+          "name": "dmz white",
+          "kind": "pngs",
+          "config": "dmz-cursor-theme_0.4.5.3.tar.xz:dmz-cursor-theme-0.4.5.3/DMZ-White/pngs",
+          "title": "DMZ White"
+        },
+        {
+          "id": "dmz-black",
+          "name": "dmz black",
+          "kind": "pngs",
+          "config": "dmz-cursor-theme_0.4.5.3.tar.xz:dmz-cursor-theme-0.4.5.3/DMZ-Black/pngs",
+          "title": "DMZ Black"
+        }
+      ]
+    },
+    {
+      "family": "qogir",
+      "title": "Qogir",
+      "author": "Vince Liuice (vinceliuice)",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/vinceliuice/Qogir-icon-theme",
+      "version": "c633057",
+      "source_at": "https://github.com/vinceliuice/Qogir-icon-theme/tree/c633057ba0d27a504b3255144071c9691ed0264a/src/cursors",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/vinceliuice/Qogir-icon-theme/tar.gz/c633057ba0d27a504b3255144071c9691ed0264a",
+          "file": "qogir-icon-theme-c633057.tar.gz",
+          "only": [
+            "Qogir-icon-theme-c633057ba0d27a504b3255144071c9691ed0264a/src/cursors/"
+          ],
+          "sha256": "4e13a959ddae29c95eac6d339217565df88e5a1ff3dfdfc1c1dc9bce83a3719a"
+        }
+      ],
+      "license_files": [
+        "qogir-icon-theme-c633057.tar.gz:Qogir-icon-theme-c633057ba0d27a504b3255144071c9691ed0264a/src/cursors/LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "qogir",
+          "name": "qogir",
+          "kind": "xcursor",
+          "xcursor": "qogir-icon-theme-c633057.tar.gz:Qogir-icon-theme-c633057ba0d27a504b3255144071c9691ed0264a/src/cursors/dist/cursors",
+          "upstream": "dist"
+        },
+        {
+          "id": "qogir-white",
+          "name": "qogir white",
+          "kind": "xcursor",
+          "xcursor": "qogir-icon-theme-c633057.tar.gz:Qogir-icon-theme-c633057ba0d27a504b3255144071c9691ed0264a/src/cursors/dist-Dark/cursors",
+          "upstream": "dist-Dark"
+        },
+        {
+          "id": "qogir-manjaro",
+          "name": "qogir manjaro",
+          "kind": "xcursor",
+          "xcursor": "qogir-icon-theme-c633057.tar.gz:Qogir-icon-theme-c633057ba0d27a504b3255144071c9691ed0264a/src/cursors/dist-Manjaro/cursors",
+          "upstream": "dist-Manjaro"
+        },
+        {
+          "id": "qogir-manjaro-white",
+          "name": "qogir manjaro white",
+          "kind": "xcursor",
+          "xcursor": "qogir-icon-theme-c633057.tar.gz:Qogir-icon-theme-c633057ba0d27a504b3255144071c9691ed0264a/src/cursors/dist-Manjaro-Dark/cursors",
+          "upstream": "dist-Manjaro-Dark"
+        },
+        {
+          "id": "qogir-ubuntu",
+          "name": "qogir ubuntu",
+          "kind": "xcursor",
+          "xcursor": "qogir-icon-theme-c633057.tar.gz:Qogir-icon-theme-c633057ba0d27a504b3255144071c9691ed0264a/src/cursors/dist-Ubuntu-Dark/cursors",
+          "upstream": "dist-Ubuntu-Dark"
+        }
+      ],
+      "notes": "Names follow how the cursor looks: upstream dist = qogir, dist-Dark = qogir white, dist-Manjaro(-Dark) = qogir manjaro (white), dist-Ubuntu-Dark = qogir ubuntu. dist-Ubuntu is left out (same arrow, hand and spinner as dist-Dark)."
+    },
+    {
+      "family": "vimix",
+      "title": "Vimix",
+      "author": "Vince Liuice (vinceliuice)",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/vinceliuice/Vimix-cursors",
+      "version": "9bc292f",
+      "source_at": "https://github.com/vinceliuice/Vimix-cursors/tree/9bc292f40904e0a33780eda5c5d92eb9a1154e9c",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/vinceliuice/Vimix-cursors/tar.gz/9bc292f40904e0a33780eda5c5d92eb9a1154e9c",
+          "file": "vimix-cursors-9bc292f.tar.gz",
+          "sha256": "0320af36ecdbe72a08bfeeb55edb0aa9e852845aabeaf5d8d6a3f64b089ea921"
+        }
+      ],
+      "license_files": [
+        "vimix-cursors-9bc292f.tar.gz:Vimix-cursors-9bc292f40904e0a33780eda5c5d92eb9a1154e9c/LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "vimix",
+          "name": "vimix",
+          "kind": "xcursor",
+          "xcursor": "vimix-cursors-9bc292f.tar.gz:Vimix-cursors-9bc292f40904e0a33780eda5c5d92eb9a1154e9c/dist/cursors"
+        },
+        {
+          "id": "vimix-white",
+          "name": "vimix white",
+          "kind": "xcursor",
+          "xcursor": "vimix-cursors-9bc292f.tar.gz:Vimix-cursors-9bc292f40904e0a33780eda5c5d92eb9a1154e9c/dist-white/cursors"
+        }
+      ]
+    },
+    {
+      "family": "whitesur",
+      "title": "WhiteSur",
+      "author": "Vince Liuice (vinceliuice)",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/vinceliuice/WhiteSur-cursors",
+      "version": "e190baf",
+      "source_at": "https://github.com/vinceliuice/WhiteSur-cursors/tree/e190baf618ed95ee217d2fd45589bd309b37672b",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/vinceliuice/WhiteSur-cursors/tar.gz/e190baf618ed95ee217d2fd45589bd309b37672b",
+          "file": "whitesur-cursors-e190baf.tar.gz",
+          "sha256": "35c817c2c26bc4d2c06801cfe6c924a068ad771d3846c5203b04d1c893dd5664"
+        }
+      ],
+      "license_files": [
+        "whitesur-cursors-e190baf.tar.gz:WhiteSur-cursors-e190baf618ed95ee217d2fd45589bd309b37672b/LICENSE"
+      ],
+      "notes": "Original SVG artwork based on capitaine-cursors, styled after macOS Big Sur; not a copy of Apple's images.",
+      "variants": [
+        {
+          "id": "whitesur",
+          "name": "whitesur",
+          "kind": "xcursor",
+          "xcursor": "whitesur-cursors-e190baf.tar.gz:WhiteSur-cursors-e190baf618ed95ee217d2fd45589bd309b37672b/dist/cursors"
+        }
+      ],
+      "skip": true,
+      "skip_reason": "Deliberate copy of the macOS Big Sur cursor set (arrow, hand, beachball). Kept out of the library on purpose."
+    },
+    {
+      "family": "layan",
+      "title": "Layan",
+      "author": "Vince Liuice (vinceliuice)",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/vinceliuice/Layan-cursors",
+      "version": "b8c4689",
+      "source_at": "https://github.com/vinceliuice/Layan-cursors/tree/b8c46895b64ac52ee538629d274a2787b3c0921e",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/vinceliuice/Layan-cursors/tar.gz/b8c46895b64ac52ee538629d274a2787b3c0921e",
+          "file": "layan-cursors-b8c4689.tar.gz",
+          "sha256": "0d856f4d8b75131d42df07e96338b1b3619a56a7930b6330acbde89adc9a653d"
+        }
+      ],
+      "license_files": [
+        "layan-cursors-b8c4689.tar.gz:Layan-cursors-b8c46895b64ac52ee538629d274a2787b3c0921e/LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "layan",
+          "name": "layan",
+          "kind": "xcursor",
+          "xcursor": "layan-cursors-b8c4689.tar.gz:Layan-cursors-b8c46895b64ac52ee538629d274a2787b3c0921e/dist/cursors"
+        },
+        {
+          "id": "layan-border",
+          "name": "layan border",
+          "kind": "xcursor",
+          "xcursor": "layan-cursors-b8c4689.tar.gz:Layan-cursors-b8c46895b64ac52ee538629d274a2787b3c0921e/dist-border/cursors"
+        },
+        {
+          "id": "layan-white",
+          "name": "layan white",
+          "kind": "xcursor",
+          "xcursor": "layan-cursors-b8c4689.tar.gz:Layan-cursors-b8c46895b64ac52ee538629d274a2787b3c0921e/dist-white/cursors"
+        }
+      ]
+    },
+    {
+      "family": "graphite",
+      "title": "Graphite",
+      "author": "Vince Liuice (vinceliuice)",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/vinceliuice/Graphite-cursors",
+      "version": "0249b10",
+      "source_at": "https://github.com/vinceliuice/Graphite-cursors/tree/0249b10b36d30746f08fcb925d456fedb3c54b9d",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/vinceliuice/Graphite-cursors/tar.gz/0249b10b36d30746f08fcb925d456fedb3c54b9d",
+          "file": "graphite-cursors-0249b10.tar.gz",
+          "sha256": "f99dc6c590bf6a8879f6c583bc89289c3a0b0382d9f02e07abc8060d7470ac38"
+        }
+      ],
+      "license_files": [
+        "graphite-cursors-0249b10.tar.gz:Graphite-cursors-0249b10b36d30746f08fcb925d456fedb3c54b9d/LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "graphite-dark",
+          "name": "graphite dark",
+          "kind": "xcursor",
+          "xcursor": "graphite-cursors-0249b10.tar.gz:Graphite-cursors-0249b10b36d30746f08fcb925d456fedb3c54b9d/dist-dark/cursors"
+        },
+        {
+          "id": "graphite-light",
+          "name": "graphite light",
+          "kind": "xcursor",
+          "xcursor": "graphite-cursors-0249b10.tar.gz:Graphite-cursors-0249b10b36d30746f08fcb925d456fedb3c54b9d/dist-light/cursors"
+        },
+        {
+          "id": "graphite-dark-nord",
+          "name": "graphite dark nord",
+          "kind": "xcursor",
+          "xcursor": "graphite-cursors-0249b10.tar.gz:Graphite-cursors-0249b10b36d30746f08fcb925d456fedb3c54b9d/dist-dark-nord/cursors"
+        },
+        {
+          "id": "graphite-light-nord",
+          "name": "graphite light nord",
+          "kind": "xcursor",
+          "xcursor": "graphite-cursors-0249b10.tar.gz:Graphite-cursors-0249b10b36d30746f08fcb925d456fedb3c54b9d/dist-light-nord/cursors"
+        }
+      ]
+    },
+    {
+      "family": "catppuccin",
+      "title": "Catppuccin",
+      "author": "Catppuccin (elkrien, covkie), based on Volantes by Alexey Varfolomeev",
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/catppuccin/cursors",
+      "version": "v2.0.0",
+      "source_at": "https://github.com/catppuccin/cursors/tree/v2.0.0",
+      "downloads": [
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-dark-cursors.zip",
+          "file": "catppuccin-mocha-dark-cursors.zip",
+          "sha256": "a4d976491bdb1b1311b2de88327cad3f1c66c2d9da896e0c56362a660c802585"
+        },
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-latte-light-cursors.zip",
+          "file": "catppuccin-latte-light-cursors.zip",
+          "sha256": "4c0752cfa2da6c4cbcfe9539ca92585144b34651f22acf6cecf18850cb938880"
+        },
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-mauve-cursors.zip",
+          "file": "catppuccin-mocha-mauve-cursors.zip",
+          "sha256": "971e113a49de65529b3b706ce8529c1c80f22b2828b9c2f4732b3363fb69fcbb"
+        },
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-pink-cursors.zip",
+          "file": "catppuccin-mocha-pink-cursors.zip",
+          "sha256": "095c4e3d645a6717a055c72d7104d713cc0db1df2d8829dd9615d55118879247"
+        },
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-red-cursors.zip",
+          "file": "catppuccin-mocha-red-cursors.zip",
+          "sha256": "28d1471278fd623abec42ec672b0c9de61f8f0f84b44db1f180f3b1b034995c4"
+        },
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-peach-cursors.zip",
+          "file": "catppuccin-mocha-peach-cursors.zip",
+          "sha256": "bc78aedb7a63371bbefc2673a5444df4d8b5bdcd9bde2f4fc55b54a863c29eb9"
+        },
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-yellow-cursors.zip",
+          "file": "catppuccin-mocha-yellow-cursors.zip",
+          "sha256": "00a688658f24abdd5a788180d66043e460b02c9417a4588c5af404426fe1bb2c"
+        },
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-green-cursors.zip",
+          "file": "catppuccin-mocha-green-cursors.zip",
+          "sha256": "376a59f36b190ecb6ee0bcbdf73c7f4f30a339f80d641a59f2b5f9b557ddc753"
+        },
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-teal-cursors.zip",
+          "file": "catppuccin-mocha-teal-cursors.zip",
+          "sha256": "b0fa20a235b7d5a2dc1c96c6966129366f549972e64228a20de6b362a367100d"
+        },
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-sapphire-cursors.zip",
+          "file": "catppuccin-mocha-sapphire-cursors.zip",
+          "sha256": "33f47ba605bde24b5f5369bfa9575e06d507cc09db77bdefb06f873519cd011a"
+        },
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-blue-cursors.zip",
+          "file": "catppuccin-mocha-blue-cursors.zip",
+          "sha256": "b498834df15c5c84a8a31ab7bd3f8e8d31e88b38f0d847759ec20943d016c66d"
+        },
+        {
+          "url": "https://github.com/catppuccin/cursors/releases/download/v2.0.0/catppuccin-mocha-lavender-cursors.zip",
+          "file": "catppuccin-mocha-lavender-cursors.zip",
+          "sha256": "9e8c67efd4c8ff75f09196fa8579ca366c5a4ea204f541edd7b49ab0cb44d9cf"
+        }
+      ],
+      "license_files": [
+        "catppuccin-mocha-dark-cursors.zip:catppuccin-mocha-dark-cursors/LICENSE",
+        "catppuccin-mocha-dark-cursors.zip:catppuccin-mocha-dark-cursors/AUTHORS"
+      ],
+      "variants": [
+        {
+          "id": "catppuccin-mocha-dark",
+          "name": "catppuccin mocha dark",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-mocha-dark-cursors.zip:catppuccin-mocha-dark-cursors/cursors",
+          "svg": "catppuccin-mocha-dark-cursors.zip:catppuccin-mocha-dark-cursors/cursors_scalable"
+        },
+        {
+          "id": "catppuccin-latte-light",
+          "name": "catppuccin latte light",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-latte-light-cursors.zip:catppuccin-latte-light-cursors/cursors",
+          "svg": "catppuccin-latte-light-cursors.zip:catppuccin-latte-light-cursors/cursors_scalable"
+        },
+        {
+          "id": "catppuccin-mocha-mauve",
+          "name": "catppuccin mocha mauve",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-mocha-mauve-cursors.zip:catppuccin-mocha-mauve-cursors/cursors",
+          "svg": "catppuccin-mocha-mauve-cursors.zip:catppuccin-mocha-mauve-cursors/cursors_scalable",
+          "tone": "color"
+        },
+        {
+          "id": "catppuccin-mocha-pink",
+          "name": "catppuccin mocha pink",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-mocha-pink-cursors.zip:catppuccin-mocha-pink-cursors/cursors",
+          "svg": "catppuccin-mocha-pink-cursors.zip:catppuccin-mocha-pink-cursors/cursors_scalable",
+          "tone": "color"
+        },
+        {
+          "id": "catppuccin-mocha-red",
+          "name": "catppuccin mocha red",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-mocha-red-cursors.zip:catppuccin-mocha-red-cursors/cursors",
+          "svg": "catppuccin-mocha-red-cursors.zip:catppuccin-mocha-red-cursors/cursors_scalable",
+          "tone": "color"
+        },
+        {
+          "id": "catppuccin-mocha-peach",
+          "name": "catppuccin mocha peach",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-mocha-peach-cursors.zip:catppuccin-mocha-peach-cursors/cursors",
+          "svg": "catppuccin-mocha-peach-cursors.zip:catppuccin-mocha-peach-cursors/cursors_scalable",
+          "tone": "color"
+        },
+        {
+          "id": "catppuccin-mocha-yellow",
+          "name": "catppuccin mocha yellow",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-mocha-yellow-cursors.zip:catppuccin-mocha-yellow-cursors/cursors",
+          "svg": "catppuccin-mocha-yellow-cursors.zip:catppuccin-mocha-yellow-cursors/cursors_scalable",
+          "tone": "color"
+        },
+        {
+          "id": "catppuccin-mocha-green",
+          "name": "catppuccin mocha green",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-mocha-green-cursors.zip:catppuccin-mocha-green-cursors/cursors",
+          "svg": "catppuccin-mocha-green-cursors.zip:catppuccin-mocha-green-cursors/cursors_scalable",
+          "tone": "color"
+        },
+        {
+          "id": "catppuccin-mocha-teal",
+          "name": "catppuccin mocha teal",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-mocha-teal-cursors.zip:catppuccin-mocha-teal-cursors/cursors",
+          "svg": "catppuccin-mocha-teal-cursors.zip:catppuccin-mocha-teal-cursors/cursors_scalable",
+          "tone": "color"
+        },
+        {
+          "id": "catppuccin-mocha-sapphire",
+          "name": "catppuccin mocha sapphire",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-mocha-sapphire-cursors.zip:catppuccin-mocha-sapphire-cursors/cursors",
+          "svg": "catppuccin-mocha-sapphire-cursors.zip:catppuccin-mocha-sapphire-cursors/cursors_scalable",
+          "tone": "color"
+        },
+        {
+          "id": "catppuccin-mocha-blue",
+          "name": "catppuccin mocha blue",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-mocha-blue-cursors.zip:catppuccin-mocha-blue-cursors/cursors",
+          "svg": "catppuccin-mocha-blue-cursors.zip:catppuccin-mocha-blue-cursors/cursors_scalable",
+          "tone": "color"
+        },
+        {
+          "id": "catppuccin-mocha-lavender",
+          "name": "catppuccin mocha lavender",
+          "kind": "xcursor",
+          "xcursor": "catppuccin-mocha-lavender-cursors.zip:catppuccin-mocha-lavender-cursors/cursors",
+          "svg": "catppuccin-mocha-lavender-cursors.zip:catppuccin-mocha-lavender-cursors/cursors_scalable",
+          "tone": "color"
+        }
+      ]
+    },
+    {
+      "family": "nordzy",
+      "title": "Nordzy",
+      "author": "Guillaume Boehm (alvatip), based on Vimix and cz-Viator",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/alvatip/Nordzy-cursors",
+      "version": "v2.4.0",
+      "source_at": "https://github.com/alvatip/Nordzy-cursors/tree/v2.4.0",
+      "downloads": [
+        {
+          "url": "https://github.com/alvatip/Nordzy-cursors/releases/download/v2.4.0/Nordzy-cursors.tar.gz",
+          "file": "Nordzy-cursors-v2.4.0.tar.gz",
+          "sha256": "3451c1221d58562a5eb647c45f3f7b5e2bbfe0aacf10d9cbc899bc36e5239e5a"
+        },
+        {
+          "url": "https://github.com/alvatip/Nordzy-cursors/releases/download/v2.4.0/Nordzy-cursors-white.tar.gz",
+          "file": "Nordzy-cursors-white-v2.4.0.tar.gz",
+          "sha256": "5873641192f7c89692f1335c525969879307482c0f70283142f3fa65cfa74ff6"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/alvatip/Nordzy-cursors/v2.4.0/COPYING",
+          "file": "nordzy-v2.4.0-COPYING",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        }
+      ],
+      "license_files": [
+        "nordzy-v2.4.0-COPYING"
+      ],
+      "variants": [
+        {
+          "id": "nordzy",
+          "name": "nordzy",
+          "kind": "xcursor",
+          "xcursor": "Nordzy-cursors-v2.4.0.tar.gz:Nordzy-cursors/cursors"
+        },
+        {
+          "id": "nordzy-white",
+          "name": "nordzy white",
+          "kind": "xcursor",
+          "xcursor": "Nordzy-cursors-white-v2.4.0.tar.gz:Nordzy-cursors-white/cursors"
+        }
+      ]
+    },
+    {
+      "family": "numix",
+      "title": "Numix",
+      "author": "Numix Project",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/numixproject/numix-cursor-theme",
+      "version": "v1.2",
+      "source_at": "https://github.com/numixproject/numix-cursor-theme/tree/v1.2",
+      "downloads": [
+        {
+          "url": "https://github.com/numixproject/numix-cursor-theme/releases/download/v1.2/numix-cursor-1.2.tar",
+          "file": "numix-cursor-1.2.tar",
+          "sha256": "0c5639f48097f29abe774e80700dddf1bef2a7c59ca8ac7997aeeffbbfcc9784"
+        }
+      ],
+      "license_files": [
+        "numix-cursor-1.2.tar:LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "numix",
+          "name": "numix",
+          "kind": "xcursor",
+          "xcursor": "numix-cursor-1.2.tar:Numix-Cursor/cursors",
+          "upstream": "Numix-Cursor"
+        },
+        {
+          "id": "numix-dark",
+          "name": "numix dark",
+          "kind": "xcursor",
+          "xcursor": "numix-cursor-1.2.tar:Numix-Cursor-Light/cursors",
+          "upstream": "Numix-Cursor-Light"
+        }
+      ],
+      "notes": "Names follow how the cursor looks: upstream Numix-Cursor (white) = numix, Numix-Cursor-Light (dark, for light desktops) = numix dark."
+    },
+    {
+      "family": "paper",
+      "title": "Paper",
+      "author": "Sam Hewitt (snwh)",
+      "license": "CC-BY-SA-4.0",
+      "source": "https://github.com/snwh/paper-icon-theme",
+      "version": "v.1.5.0",
+      "source_at": "https://github.com/snwh/paper-icon-theme/tree/v.1.5.0/Paper/cursors",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/snwh/paper-icon-theme/tar.gz/refs/tags/v.1.5.0",
+          "file": "paper-icon-theme-v.1.5.0.tar.gz",
+          "only": [
+            "paper-icon-theme-v.1.5.0/Paper/cursors/",
+            "paper-icon-theme-v.1.5.0/COPYING",
+            "paper-icon-theme-v.1.5.0/LICENSE"
+          ],
+          "sha256": "62f21dfe95ece481e5c635480f32347f1ad27ea66b2ef0526fe799090b298ece"
+        }
+      ],
+      "license_files": [
+        "paper-icon-theme-v.1.5.0.tar.gz:paper-icon-theme-v.1.5.0/COPYING",
+        "paper-icon-theme-v.1.5.0.tar.gz:paper-icon-theme-v.1.5.0/LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "paper",
+          "name": "paper",
+          "kind": "xcursor",
+          "xcursor": "paper-icon-theme-v.1.5.0.tar.gz:paper-icon-theme-v.1.5.0/Paper/cursors"
+        }
+      ]
+    },
+    {
+      "family": "pop",
+      "title": "Pop",
+      "author": "System76, based on Paper by Sam Hewitt",
+      "license": "CC-BY-SA-4.0",
+      "source": "https://github.com/pop-os/icon-theme",
+      "version": "v3.5.0",
+      "source_at": "https://github.com/pop-os/icon-theme/tree/v3.5.0/Pop/cursors",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/pop-os/icon-theme/tar.gz/refs/tags/v3.5.0",
+          "file": "pop-icon-theme-v3.5.0.tar.gz",
+          "only": [
+            "icon-theme-3.5.0/Pop/cursors/",
+            "icon-theme-3.5.0/COPYING",
+            "icon-theme-3.5.0/LICENSE"
+          ],
+          "sha256": "917f5e300e927fe2557355717793f3284aee869a6ae0b81cd31507f20090d796"
+        }
+      ],
+      "license_files": [
+        "pop-icon-theme-v3.5.0.tar.gz:icon-theme-3.5.0/COPYING",
+        "pop-icon-theme-v3.5.0.tar.gz:icon-theme-3.5.0/LICENSE"
+      ],
+      "variants": [
+        {
+          "id": "pop",
+          "name": "pop",
+          "kind": "xcursor",
+          "xcursor": "pop-icon-theme-v3.5.0.tar.gz:icon-theme-3.5.0/Pop/cursors"
+        }
+      ]
+    },
+    {
+      "family": "elementary",
+      "title": "elementary",
+      "author": "elementary, Inc.",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/elementary/icons",
+      "version": "9.0.0",
+      "source_at": "https://github.com/elementary/icons/tree/9.0.0/cursors",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/elementary/icons/tar.gz/refs/tags/9.0.0",
+          "file": "elementary-icons-9.0.0.tar.gz",
+          "only": [
+            "icons-9.0.0/cursors/",
+            "icons-9.0.0/COPYING"
+          ],
+          "sha256": "c8b43a6208145b87355c5d5d3e8b72e35bd1337e8bf76739c6a6e1a691de2b9c"
+        }
+      ],
+      "license_files": [
+        "elementary-icons-9.0.0.tar.gz:icons-9.0.0/COPYING"
+      ],
+      "variants": [
+        {
+          "id": "elementary",
+          "name": "elementary",
+          "kind": "svg",
+          "svg": "elementary-icons-9.0.0.tar.gz:icons-9.0.0/cursors/cursors_scalable"
+        }
+      ],
+      "notes": "Rendered from the upstream SVGs in cursors/cursors_scalable. Upstream metadata.json for progress and wait names progress-NN.svg / wait-NN.svg while the files are progress_NN.svg / wait_NN.svg; the build script follows the files."
+    },
+    {
+      "family": "hackneyed",
+      "title": "Hackneyed",
+      "author": "Richard Ferreira",
+      "license": "X11",
+      "source": "https://gitlab.com/Enthymeme/hackneyed-x11-cursors",
+      "version": "0.9.3",
+      "source_at": "https://gitlab.com/Enthymeme/hackneyed-x11-cursors/-/tree/0.9.3",
+      "downloads": [
+        {
+          "url": "https://gitlab.com/-/project/6703061/uploads/1947bc32837caa903cfabf16c80971d7/Hackneyed-0.9.3-right-handed.tar.bz2",
+          "file": "Hackneyed-0.9.3-right-handed.tar.bz2",
+          "sha256": "9944266274c64767b9a5e2f4df548a7509e90fd7c92e4cc0e6077d8403516cda"
+        },
+        {
+          "url": "https://gitlab.com/-/project/6703061/uploads/71144f0c1abaed7824804bf23bad0a88/Hackneyed-Dark-0.9.3-right-handed.tar.bz2",
+          "file": "Hackneyed-Dark-0.9.3-right-handed.tar.bz2",
+          "sha256": "00b9c5bb9bbf762a341a23071600cbf6bc458a2724afa18d5e227d24a7fac6fa"
+        },
+        {
+          "url": "https://gitlab.com/Enthymeme/hackneyed-x11-cursors/-/raw/0.9.3/LICENSE",
+          "file": "hackneyed-0.9.3-LICENSE",
+          "sha256": "f3850afff58a05205796f317e3e753b73fda50c89e8d81a03c639689f6aeaf1d"
+        }
+      ],
+      "license_files": [
+        "hackneyed-0.9.3-LICENSE"
+      ],
+      "notes": "Original vector artwork that loosely recalls early-90s desktop cursors (MIT/X11 licence).",
+      "variants": [
+        {
+          "id": "hackneyed",
+          "name": "hackneyed",
+          "kind": "xcursor",
+          "xcursor": "Hackneyed-0.9.3-right-handed.tar.bz2:Hackneyed/cursors",
+          "svg": "Hackneyed-0.9.3-right-handed.tar.bz2:Hackneyed/cursors_scalable"
+        },
+        {
+          "id": "hackneyed-dark",
+          "name": "hackneyed dark",
+          "kind": "xcursor",
+          "xcursor": "Hackneyed-Dark-0.9.3-right-handed.tar.bz2:Hackneyed-Dark/cursors",
+          "svg": "Hackneyed-Dark-0.9.3-right-handed.tar.bz2:Hackneyed-Dark/cursors_scalable"
+        }
+      ]
+    },
+    {
+      "family": "capitaine",
+      "title": "Capitaine",
+      "author": "Keefer Rourke and others, based on KDE Breeze",
+      "license": "LGPL-3.0-or-later",
+      "source": "https://github.com/keeferrourke/capitaine-cursors",
+      "version": "r4",
+      "source_at": "https://github.com/keeferrourke/capitaine-cursors/tree/r4",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/keeferrourke/capitaine-cursors/tar.gz/refs/tags/r4",
+          "file": "capitaine-cursors-r4.tar.gz",
+          "sha256": "41f66e9f4d41729dc5e9185aab3bc4a719fdcca939e6f3f590b6b811b28dedd2"
+        }
+      ],
+      "license_files": [
+        "capitaine-cursors-r4.tar.gz:capitaine-cursors-r4/COPYING"
+      ],
+      "notes": "Rendered from the upstream SVG sources (r4 ships no binaries). Original artwork inspired by macOS, based on KDE Breeze.",
+      "variants": [
+        {
+          "id": "capitaine",
+          "name": "capitaine",
+          "kind": "capitaine",
+          "src": "capitaine-cursors-r4.tar.gz:capitaine-cursors-r4/src",
+          "variant": "dark"
+        },
+        {
+          "id": "capitaine-white",
+          "name": "capitaine white",
+          "kind": "capitaine",
+          "src": "capitaine-cursors-r4.tar.gz:capitaine-cursors-r4/src",
+          "variant": "light"
+        }
+      ],
+      "skip": true,
+      "skip_reason": "macOS look-alike (README: 'inspired by macOS'); its wait cursor redraws Apple's beachball. Kept out of the library on purpose."
+    },
+    {
+      "family": "volantes",
+      "title": "Volantes",
+      "author": "Alexey Varfolomeev (varlesh)",
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/varlesh/volantes-cursors",
+      "version": "b13a4bb",
+      "source_at": "https://github.com/varlesh/volantes-cursors/tree/b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/varlesh/volantes-cursors/tar.gz/b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01",
+          "file": "volantes-cursors-b13a4bb.tar.gz",
+          "sha256": "24a8b82fb99011032669c8721e11ddb05350b57baff7f2b3751853b6868acce1"
+        }
+      ],
+      "license_files": [
+        "volantes-cursors-b13a4bb.tar.gz:volantes-cursors-b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01/LICENSE"
+      ],
+      "notes": "Rendered from the upstream SVG sources with the upstream xcursorgen configs.",
+      "variants": [
+        {
+          "id": "volantes",
+          "name": "volantes",
+          "kind": "xcgen",
+          "config": "volantes-cursors-b13a4bb.tar.gz:volantes-cursors-b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01/src/config",
+          "images": "volantes-cursors-b13a4bb.tar.gz:volantes-cursors-b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01/src/volantes_cursors",
+          "aliases": "volantes-cursors-b13a4bb.tar.gz:volantes-cursors-b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01/src/cursorList"
+        },
+        {
+          "id": "volantes-light",
+          "name": "volantes light",
+          "kind": "xcgen",
+          "config": "volantes-cursors-b13a4bb.tar.gz:volantes-cursors-b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01/src/config",
+          "images": "volantes-cursors-b13a4bb.tar.gz:volantes-cursors-b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01/src/volantes_light_cursors",
+          "aliases": "volantes-cursors-b13a4bb.tar.gz:volantes-cursors-b13a4bbf6bd1d7e85fadf7f2ecc44acc198f8d01/src/cursorList"
+        }
+      ]
+    },
+    {
+      "family": "material",
+      "title": "Material",
+      "author": "Alexey Varfolomeev (varlesh)",
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/varlesh/material-cursors",
+      "version": "2a5f302",
+      "source_at": "https://github.com/varlesh/material-cursors/tree/2a5f302fefe04678c421473bed636b4d87774b4a",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/varlesh/material-cursors/tar.gz/2a5f302fefe04678c421473bed636b4d87774b4a",
+          "file": "material-cursors-2a5f302.tar.gz",
+          "sha256": "d26193ce324b868778ce6956042e7454a87e5c62240065fcc3027f767c18dbbf"
+        }
+      ],
+      "license_files": [
+        "material-cursors-2a5f302.tar.gz:material-cursors-2a5f302fefe04678c421473bed636b4d87774b4a/LICENSE"
+      ],
+      "notes": "Rendered from the upstream SVG sources with the upstream xcursorgen configs.",
+      "variants": [
+        {
+          "id": "material",
+          "name": "material",
+          "kind": "xcgen",
+          "config": "material-cursors-2a5f302.tar.gz:material-cursors-2a5f302fefe04678c421473bed636b4d87774b4a/src/config",
+          "images": "material-cursors-2a5f302.tar.gz:material-cursors-2a5f302fefe04678c421473bed636b4d87774b4a/src/material_cursors",
+          "aliases": "material-cursors-2a5f302.tar.gz:material-cursors-2a5f302fefe04678c421473bed636b4d87774b4a/src/cursorList"
+        },
+        {
+          "id": "material-dark",
+          "name": "material dark",
+          "kind": "xcgen",
+          "config": "material-cursors-2a5f302.tar.gz:material-cursors-2a5f302fefe04678c421473bed636b4d87774b4a/src/config",
+          "images": "material-cursors-2a5f302.tar.gz:material-cursors-2a5f302fefe04678c421473bed636b4d87774b4a/src/material_dark_cursors",
+          "aliases": "material-cursors-2a5f302.tar.gz:material-cursors-2a5f302fefe04678c421473bed636b4d87774b4a/src/cursorList"
+        },
+        {
+          "id": "material-light",
+          "name": "material light",
+          "kind": "xcgen",
+          "config": "material-cursors-2a5f302.tar.gz:material-cursors-2a5f302fefe04678c421473bed636b4d87774b4a/src/config",
+          "images": "material-cursors-2a5f302.tar.gz:material-cursors-2a5f302fefe04678c421473bed636b4d87774b4a/src/material_light_cursors",
+          "aliases": "material-cursors-2a5f302.tar.gz:material-cursors-2a5f302fefe04678c421473bed636b4d87774b4a/src/cursorList"
+        }
+      ]
+    },
+    {
+      "family": "oreo",
+      "title": "Oreo",
+      "author": "Alexey Varfolomeev (varlesh); colour generator by Sourav Goswami",
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/varlesh/oreo-cursors",
+      "version": "7483f2d",
+      "source_at": "https://github.com/varlesh/oreo-cursors/tree/7483f2dec06ae0fce182f9e9fe96c7db23b312b5",
+      "downloads": [
+        {
+          "url": "https://codeload.github.com/varlesh/oreo-cursors/tar.gz/7483f2dec06ae0fce182f9e9fe96c7db23b312b5",
+          "file": "oreo-cursors-7483f2d.tar.gz",
+          "sha256": "bf56a2dd3038c158237cfbe192ccbaa4931a2c4079ade5fc370dccb045da95db"
+        }
+      ],
+      "license_files": [
+        "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/LICENSE"
+      ],
+      "notes": "Rendered from the upstream colour templates (generator/oreo_base_cursors) with the colours from generator/colours.conf, the way generator/convert.rb fills them (label #fff, shadow #000 at 0.3; the unfilled {{ opacity }} placeholder is set to 1).",
+      "variants": [
+        {
+          "id": "oreo-black",
+          "name": "oreo black",
+          "kind": "xcgen",
+          "config": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/config",
+          "images": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/generator/oreo_base_cursors",
+          "aliases": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/cursorList",
+          "svg_ext": ".svg.oreo",
+          "recolor": [
+            [
+              "{{ background }}",
+              "#424242"
+            ],
+            [
+              "{{ label }}",
+              "#FFFFFF"
+            ],
+            [
+              "{{ shadowopacity }}",
+              "0.3"
+            ],
+            [
+              "{{ shadow }}",
+              "#000000"
+            ],
+            [
+              "{{ opacity }}",
+              "1"
+            ]
+          ]
+        },
+        {
+          "id": "oreo-white",
+          "name": "oreo white",
+          "kind": "xcgen",
+          "config": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/config",
+          "images": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/generator/oreo_base_cursors",
+          "aliases": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/cursorList",
+          "svg_ext": ".svg.oreo",
+          "recolor": [
+            [
+              "{{ background }}",
+              "#C6C6C6"
+            ],
+            [
+              "{{ label }}",
+              "#424242"
+            ],
+            [
+              "{{ shadowopacity }}",
+              "0.3"
+            ],
+            [
+              "{{ shadow }}",
+              "#000000"
+            ],
+            [
+              "{{ opacity }}",
+              "1"
+            ]
+          ]
+        },
+        {
+          "id": "oreo-blue",
+          "name": "oreo blue",
+          "kind": "xcgen",
+          "config": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/config",
+          "images": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/generator/oreo_base_cursors",
+          "aliases": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/cursorList",
+          "svg_ext": ".svg.oreo",
+          "recolor": [
+            [
+              "{{ background }}",
+              "#4E81ED"
+            ],
+            [
+              "{{ label }}",
+              "#FFFFFF"
+            ],
+            [
+              "{{ shadowopacity }}",
+              "0.3"
+            ],
+            [
+              "{{ shadow }}",
+              "#000000"
+            ],
+            [
+              "{{ opacity }}",
+              "1"
+            ]
+          ]
+        },
+        {
+          "id": "oreo-red",
+          "name": "oreo red",
+          "kind": "xcgen",
+          "config": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/config",
+          "images": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/generator/oreo_base_cursors",
+          "aliases": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/cursorList",
+          "svg_ext": ".svg.oreo",
+          "recolor": [
+            [
+              "{{ background }}",
+              "#F44336"
+            ],
+            [
+              "{{ label }}",
+              "#FFFFFF"
+            ],
+            [
+              "{{ shadowopacity }}",
+              "0.3"
+            ],
+            [
+              "{{ shadow }}",
+              "#000000"
+            ],
+            [
+              "{{ opacity }}",
+              "1"
+            ]
+          ]
+        },
+        {
+          "id": "oreo-pink",
+          "name": "oreo pink",
+          "kind": "xcgen",
+          "config": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/config",
+          "images": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/generator/oreo_base_cursors",
+          "aliases": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/cursorList",
+          "svg_ext": ".svg.oreo",
+          "recolor": [
+            [
+              "{{ background }}",
+              "#EE5387"
+            ],
+            [
+              "{{ label }}",
+              "#FFFFFF"
+            ],
+            [
+              "{{ shadowopacity }}",
+              "0.3"
+            ],
+            [
+              "{{ shadow }}",
+              "#000000"
+            ],
+            [
+              "{{ opacity }}",
+              "1"
+            ]
+          ]
+        },
+        {
+          "id": "oreo-purple",
+          "name": "oreo purple",
+          "kind": "xcgen",
+          "config": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/config",
+          "images": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/generator/oreo_base_cursors",
+          "aliases": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/cursorList",
+          "svg_ext": ".svg.oreo",
+          "recolor": [
+            [
+              "{{ background }}",
+              "#7E57C2"
+            ],
+            [
+              "{{ label }}",
+              "#FFFFFF"
+            ],
+            [
+              "{{ shadowopacity }}",
+              "0.3"
+            ],
+            [
+              "{{ shadow }}",
+              "#000000"
+            ],
+            [
+              "{{ opacity }}",
+              "1"
+            ]
+          ]
+        },
+        {
+          "id": "oreo-teal",
+          "name": "oreo teal",
+          "kind": "xcgen",
+          "config": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/config",
+          "images": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/generator/oreo_base_cursors",
+          "aliases": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/cursorList",
+          "svg_ext": ".svg.oreo",
+          "recolor": [
+            [
+              "{{ background }}",
+              "#009789"
+            ],
+            [
+              "{{ label }}",
+              "#FFFFFF"
+            ],
+            [
+              "{{ shadowopacity }}",
+              "0.3"
+            ],
+            [
+              "{{ shadow }}",
+              "#000000"
+            ],
+            [
+              "{{ opacity }}",
+              "1"
+            ]
+          ]
+        },
+        {
+          "id": "oreo-spark-orange",
+          "name": "oreo spark orange",
+          "kind": "xcgen",
+          "config": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/config",
+          "images": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/generator/oreo_base_cursors",
+          "aliases": "oreo-cursors-7483f2d.tar.gz:oreo-cursors-7483f2dec06ae0fce182f9e9fe96c7db23b312b5/src/cursorList",
+          "svg_ext": ".svg.oreo",
+          "recolor": [
+            [
+              "{{ background }}",
+              "#FFA726"
+            ],
+            [
+              "{{ label }}",
+              "#FFFFFF"
+            ],
+            [
+              "{{ shadowopacity }}",
+              "0.3"
+            ],
+            [
+              "{{ shadow }}",
+              "#000000"
+            ],
+            [
+              "{{ opacity }}",
+              "1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "family": "simp1e",
+      "title": "Simp1e",
+      "author": "Zoltán Ács (zoli111) and contributors",
+      "license": "GPL-3.0-or-later",
+      "source": "https://gitlab.com/cursors/simp1e",
+      "version": "20250223",
+      "source_at": "https://gitlab.com/cursors/simp1e/-/tree/20250223",
+      "downloads": [
+        {
+          "url": "https://gitlab.com/cursors/simp1e/-/archive/20250223/simp1e-20250223.tar.gz",
+          "file": "simp1e-20250223.tar.gz",
+          "sha256": "15b6884fcc63fb24ffaa293b6af58a290e1f2e1d5a7b093da2fdca41a97f0968"
+        }
+      ],
+      "license_files": [
+        "simp1e-20250223.tar.gz:simp1e-20250223/COPYING",
+        "simp1e-20250223.tar.gz:simp1e-20250223/LICENSE"
+      ],
+      "notes": "Rendered from the upstream template sheet (src/templates/cursors.svg) with each colour scheme applied the way cursor-generator (commit dd4a730) does it; slices, hotspots and the 60 fps frame rate follow that generator. The Rose Pine scheme files write 'spinner_bg:191724:' (stray colon); the script drops the colon. Left out as near-duplicates: Mix Light/Dark, Catppuccin Frappe/Macchiato, Rose Pine Moon, Tokyo Night Storm/Light, Solarized Light.",
+      "variants": [
+        {
+          "id": "simp1e",
+          "name": "simp1e",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e"
+        },
+        {
+          "id": "simp1e-dark",
+          "name": "simp1e dark",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Dark"
+        },
+        {
+          "id": "simp1e-adw",
+          "name": "simp1e adw",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Adw"
+        },
+        {
+          "id": "simp1e-adw-dark",
+          "name": "simp1e adw dark",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Adw-Dark"
+        },
+        {
+          "id": "simp1e-breeze",
+          "name": "simp1e breeze",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Breeze"
+        },
+        {
+          "id": "simp1e-breeze-dark",
+          "name": "simp1e breeze dark",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Breeze-Dark"
+        },
+        {
+          "id": "simp1e-catppuccin-latte",
+          "name": "simp1e catppuccin latte",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Catppuccin-Latte"
+        },
+        {
+          "id": "simp1e-catppuccin-mocha",
+          "name": "simp1e catppuccin mocha",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Catppuccin-Mocha"
+        },
+        {
+          "id": "simp1e-gruvbox-light",
+          "name": "simp1e gruvbox light",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Gruvbox-Light"
+        },
+        {
+          "id": "simp1e-gruvbox-dark",
+          "name": "simp1e gruvbox dark",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Gruvbox-Dark"
+        },
+        {
+          "id": "simp1e-nord-light",
+          "name": "simp1e nord light",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Nord-Light"
+        },
+        {
+          "id": "simp1e-nord-dark",
+          "name": "simp1e nord dark",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Nord-Dark"
+        },
+        {
+          "id": "simp1e-rose-pine",
+          "name": "simp1e rose pine",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Rose-Pine"
+        },
+        {
+          "id": "simp1e-rose-pine-dawn",
+          "name": "simp1e rose pine dawn",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Rose-Pine-Dawn"
+        },
+        {
+          "id": "simp1e-solarized-dark",
+          "name": "simp1e solarized dark",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Solarized-Dark"
+        },
+        {
+          "id": "simp1e-tokyo-night",
+          "name": "simp1e tokyo night",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Tokyo-Night"
+        },
+        {
+          "id": "simp1e-zenburn",
+          "name": "simp1e zenburn",
+          "kind": "simp1e",
+          "root": "simp1e-20250223.tar.gz:simp1e-20250223",
+          "scheme": "Simp1e-Zenburn"
+        }
+      ]
+    }
+  ]
+}

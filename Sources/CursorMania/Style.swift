@@ -42,8 +42,23 @@ struct RGBA: Codable, Hashable {
 /// The body: the silhouette every arrow-style state is built on.
 enum ArrowShape: String, Codable, CaseIterable, Identifiable {
     case classic, round, chunky, sleek, needle, dart, triangle, pin, dot, ring, pixel
+    case tahoe, swoosh, kite, blade, block, drop, heart, star, gem, bubble, feather, plane, rocket, ghost
     var id: String { rawValue }
     var isDot: Bool { self == .dot || self == .ring }
+    /// Bodies built from straight edges, which the corner roundness knob reshapes.
+    var takesCorners: Bool {
+        switch self {
+        case .classic, .round, .chunky, .sleek, .needle, .dart, .triangle, .tahoe, .kite, .block, .star, .gem, .plane: return true
+        default: return false
+        }
+    }
+    /// How the maker groups the bodies.
+    static let groups: [(String, [ArrowShape])] = [
+        ("arrows", [.classic, .round, .sleek, .chunky, .tahoe, .swoosh, .needle, .blade, .dart, .kite, .triangle, .block]),
+        ("symbols", [.pin, .drop, .heart, .star, .gem, .bubble]),
+        ("things", [.feather, .plane, .rocket, .ghost]),
+        ("dots and pixels", [.dot, .ring, .pixel]),
+    ]
     var title: String {
         switch self {
         case .classic: return "classic"
@@ -57,6 +72,20 @@ enum ArrowShape: String, Codable, CaseIterable, Identifiable {
         case .dot: return "dot"
         case .ring: return "ring"
         case .pixel: return "pixel"
+        case .tahoe: return "tahoe"
+        case .swoosh: return "swoosh"
+        case .kite: return "kite"
+        case .blade: return "blade"
+        case .block: return "block"
+        case .drop: return "drop"
+        case .heart: return "heart"
+        case .star: return "star"
+        case .gem: return "gem"
+        case .bubble: return "bubble"
+        case .feather: return "quill"
+        case .plane: return "paper plane"
+        case .rocket: return "rocket"
+        case .ghost: return "ghost"
         }
     }
 }
@@ -64,7 +93,15 @@ enum ArrowShape: String, Codable, CaseIterable, Identifiable {
 /// The surface: what the body is "made of".
 enum Finish: String, Codable, CaseIterable, Identifiable {
     case flat, gloss, bevel, chrome, holo, stripes, dots, checker, carbon, glitter, hollow
+    case frost, neon, jelly, pearl, brushed, foil, marble, wood, denim, halftone, aurora
     var id: String { rawValue }
+    /// How the maker groups the finishes ("glass" is a separate tile in the first group).
+    static let groups: [(String, [Finish])] = [
+        ("smooth", [.flat, .gloss, .bevel, .frost, .jelly, .pearl, .neon, .hollow]),
+        ("metal and foil", [.chrome, .brushed, .foil, .holo]),
+        ("patterns", [.stripes, .dots, .checker, .carbon, .glitter, .halftone]),
+        ("materials", [.marble, .wood, .denim, .aurora]),
+    ]
     var title: String {
         switch self {
         case .flat: return "flat"
@@ -78,12 +115,24 @@ enum Finish: String, Codable, CaseIterable, Identifiable {
         case .carbon: return "carbon"
         case .glitter: return "glitter"
         case .hollow: return "outline"
+        case .frost: return "frosted"
+        case .neon: return "neon tube"
+        case .jelly: return "jelly"
+        case .pearl: return "pearl"
+        case .brushed: return "brushed"
+        case .foil: return "foil"
+        case .marble: return "marble"
+        case .wood: return "wood"
+        case .denim: return "denim"
+        case .halftone: return "halftone"
+        case .aurora: return "aurora"
         }
     }
 }
 
 enum Motion: String, Codable, CaseIterable, Identifiable {
     case none, hue, pulse, shimmer, breathe
+    case spin, glint, wobble, rim
     var id: String { rawValue }
     var title: String {
         switch self {
@@ -92,6 +141,10 @@ enum Motion: String, Codable, CaseIterable, Identifiable {
         case .pulse: return "pulse"
         case .shimmer: return "shimmer"
         case .breathe: return "breathe"
+        case .spin: return "spin"
+        case .glint: return "twinkle"
+        case .wobble: return "wobble"
+        case .rim: return "rainbow rim"
         }
     }
 }
@@ -115,6 +168,22 @@ struct CursorStyle: Codable, Hashable {
     var scale: Double = 1
     var finish: Finish = .flat
 
+    // Form factors. Every default reproduces the looks made before they existed.
+    /// Lean of the pointer body in degrees around its tip; negative leans it over to the right.
+    var tilt: Double = 0
+    /// Body proportions around the tip: across and along.
+    var width: Double = 1
+    var length: Double = 1
+    /// Corner roundness 0 (sharp) to 1 (very round); nil keeps each body's own corners.
+    var corners: Double? = nil
+    /// 3D extrusion, in points, towards the bottom right.
+    var depth: Double = 0
+    /// A second rim outside the outline.
+    var rim2: RGBA? = nil
+    var rim2Width: Double = 1.2
+    /// Inner shadow strength, 0 to 1.
+    var inset: Double = 0
+
     init() {}
 
     // Missing keys fall back to defaults, so looks saved by older versions still load.
@@ -134,16 +203,37 @@ struct CursorStyle: Codable, Hashable {
         accent = (try? c.decodeIfPresent(RGBA.self, forKey: .accent)) ?? d.accent
         scale = (try? c.decodeIfPresent(Double.self, forKey: .scale)) ?? d.scale
         finish = (try? c.decodeIfPresent(Finish.self, forKey: .finish)) ?? d.finish
+        tilt = (try? c.decodeIfPresent(Double.self, forKey: .tilt)) ?? d.tilt
+        width = (try? c.decodeIfPresent(Double.self, forKey: .width)) ?? d.width
+        length = (try? c.decodeIfPresent(Double.self, forKey: .length)) ?? d.length
+        corners = (try? c.decodeIfPresent(Double.self, forKey: .corners)) ?? nil
+        depth = (try? c.decodeIfPresent(Double.self, forKey: .depth)) ?? d.depth
+        rim2 = (try? c.decodeIfPresent(RGBA.self, forKey: .rim2)) ?? nil
+        rim2Width = (try? c.decodeIfPresent(Double.self, forKey: .rim2Width)) ?? d.rim2Width
+        inset = (try? c.decodeIfPresent(Double.self, forKey: .inset)) ?? d.inset
         if fill.isEmpty { fill = d.fill }
     }
 }
 
 enum ThemeCategory: String, Codable, CaseIterable, Identifiable {
-    case essentials, shapes, spectrum, pastel, pop, gradient, neon, glass, aqua, metal, chrome, pattern, sparkle, outline, pixel, dots, animated, bold, custom
+    case essentials, modern, shapes, bodies, spectrum, pastel, pop, gradient, neon, glass, frosted, aqua, candy, metal, luxury, chrome
+    case pattern, textures, sparkle, outline, y2k, retro, pixel, gamer, cute, nature, space, dots, animated, bold, custom
     var id: String { rawValue }
     var title: String {
         switch self {
         case .essentials: return "essentials"
+        case .modern: return "modern"
+        case .bodies: return "fun bodies"
+        case .frosted: return "frosted"
+        case .candy: return "candy"
+        case .luxury: return "luxury"
+        case .textures: return "textures"
+        case .y2k: return "y2k"
+        case .retro: return "retro"
+        case .gamer: return "gamer"
+        case .cute: return "cute"
+        case .nature: return "nature"
+        case .space: return "space"
         case .shapes: return "shapes"
         case .spectrum: return "spectrum"
         case .pastel: return "pastel"
@@ -167,6 +257,18 @@ enum ThemeCategory: String, Codable, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .essentials: return "cursorarrow"
+        case .modern: return "cursorarrow.motionlines"
+        case .bodies: return "suit.heart"
+        case .frosted: return "snowflake"
+        case .candy: return "birthday.cake"
+        case .luxury: return "crown"
+        case .textures: return "square.grid.2x2"
+        case .y2k: return "star.circle"
+        case .retro: return "tv"
+        case .gamer: return "gamecontroller"
+        case .cute: return "heart"
+        case .nature: return "leaf"
+        case .space: return "moon.stars"
         case .shapes: return "triangle"
         case .spectrum: return "rainbow"
         case .pastel: return "cloud"

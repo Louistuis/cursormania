@@ -42,6 +42,20 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <dict>
     <key>CFBundleName</key>                 <string>CursorMania</string>
     <key>CFBundleDisplayName</key>          <string>CursorMania</string>
+    <key>CFBundleDocumentTypes</key>
+    <array><dict>
+        <key>CFBundleTypeName</key>      <string>Mouse Cape</string>
+        <key>CFBundleTypeRole</key>      <string>Viewer</string>
+        <key>LSHandlerRank</key>         <string>Alternate</string>
+        <key>LSItemContentTypes</key>    <array><string>com.alexzielenski.mousecape.cape</string></array>
+    </dict></array>
+    <key>UTImportedTypeDeclarations</key>
+    <array><dict>
+        <key>UTTypeIdentifier</key>      <string>com.alexzielenski.mousecape.cape</string>
+        <key>UTTypeDescription</key>     <string>Mouse Cape</string>
+        <key>UTTypeConformsTo</key>      <array><string>public.data</string><string>com.apple.property-list</string></array>
+        <key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>cape</string></array></dict>
+    </dict></array>
     <key>CFBundleIdentifier</key>           <string>com.lou15.cursorspacex</string>
     <key>CFBundleExecutable</key>           <string>CursorMania</string>
     <key>CFBundleIconFile</key>             <string>AppIcon</string>

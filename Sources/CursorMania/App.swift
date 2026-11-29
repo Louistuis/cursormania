@@ -53,7 +53,7 @@ struct MenuContent: View {
     }
 
     var body: some View {
-        Text(model.active.map { "wearing \($0.name.lowercased())" } ?? "stock macOS cursor")
+        Text(model.wearingName.map { "wearing \($0.lowercased())" } ?? "stock macOS cursor")
         Divider()
         ForEach(quick) { t in
             Button {
@@ -68,13 +68,19 @@ struct MenuContent: View {
         }
         Divider()
         Button("shuffle") { model.shuffle() }
+        Button("cursor packs…") {
+            model.page = .packs
+            NSApp.setActivationPolicy(.regular)
+            openWindow(id: "main")
+            NSApp.activate(ignoringOtherApps: true)
+        }
         Button("make a cursor…") {
             model.startCreate(from: nil)
             NSApp.setActivationPolicy(.regular)
             openWindow(id: "main")
             NSApp.activate(ignoringOtherApps: true)
         }
-        Button("restore macOS cursor") { model.restore() }.disabled(model.active == nil)
+        Button("restore macOS cursor") { model.restore() }.disabled(!model.isWearing)
         Divider()
         Button("open cursormania…") {
             NSApp.setActivationPolicy(.regular)
@@ -120,6 +126,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
 
+        // Changing displays or resolution can make WindowServer drop back to its own
+        // cursors; put the look back once the screens settle.
+        NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { _ in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { Task { @MainActor in AppModel.shared.reapplySaved() } }
+        }
+
         NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: nil, queue: .main) { note in
             guard let w = note.object as? NSWindow, w.identifier?.rawValue.contains("main") == true || w.title == "cursormania" else { return }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
@@ -132,6 +144,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 for w in NSApp.windows where w.canBecomeMain { w.close() }
                 NSApp.setActivationPolicy(.accessory)
             }
+        }
+    }
+
+    /// Double-clicking a .cape in Finder (or dropping one on the Dock icon) wears it.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        Task { @MainActor in
+            NSApp.setActivationPolicy(.regular)
+            AppDelegate.openMain?()
+            NSApp.activate(ignoringOtherApps: true)
+            AppModel.shared.importCapes(urls)
         }
     }
 

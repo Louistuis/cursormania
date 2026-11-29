@@ -14,6 +14,7 @@ struct MainView: View {
             Group {
                 switch model.page {
                 case .browse: page { BrowsePage(lazy: !renderMode) }
+                case .packs: page { PacksPage(lazy: !renderMode) }
                 case .create: CreatePage(renderMode: renderMode).padding(.top, 52)
                 case .mine: page { MinePage() }
                 }
@@ -66,7 +67,7 @@ struct TopBar: View {
                 Text("cursormania").tight(15, .semibold).foregroundStyle(DS.ink)
                 Chip(text: "v\(AppInfo.version)")
                 Spacer()
-                if model.page == .browse {
+                if model.page == .browse || model.page == .packs {
                     SearchField()
                         .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .trailing)))
                 }
@@ -94,7 +95,8 @@ struct PageSwitcher: View {
 
     var body: some View {
         HStack(spacing: 2) {
-            item(.browse, "browse", "square.grid.2x2")
+            item(.browse, "looks", "square.grid.2x2")
+            item(.packs, "packs", "shippingbox")
             item(.create, "create", "paintbrush.pointed")
             item(.mine, model.custom.isEmpty ? "mine" : "mine \(model.custom.count)", "heart.text.square")
         }
@@ -122,7 +124,7 @@ struct PageSwitcher: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .keyboardShortcut(p == .browse ? "1" : p == .create ? "2" : "3", modifiers: .command)
+        .keyboardShortcut(KeyEquivalent(Character("\((Page.allCases.firstIndex(of: p) ?? 0) + 1)")), modifiers: .command)
     }
 }
 
@@ -131,7 +133,7 @@ struct SearchField: View {
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: "magnifyingglass").font(.ui(12, .medium)).foregroundStyle(DS.sub)
-            TextField("search \(Catalog.themes.count) looks", text: $model.search)
+            TextField(model.page == .packs ? "search packs" : "search \(Catalog.themes.count) looks", text: $model.search)
                 .textFieldStyle(.plain)
                 .tight(13)
                 .frame(width: 150)
@@ -280,6 +282,7 @@ struct ThemeCard: View {
             Button("wear it") { model.apply(theme) }
             Button(favorite ? "remove from favorites" : "add to favorites") { model.toggleFavorite(theme) }
             Button("remix in create") { model.startCreate(from: theme) }
+            Button("save as .cape…") { model.exportCape(theme) }
             if theme.category == .custom {
                 Divider()
                 Button("delete", role: .destructive) { model.deleteCustom(theme) }
@@ -350,7 +353,7 @@ enum CardLook {
         if forced ?? isDark(s, c) {
             LinearGradient(colors: [Color(white: 0.1), Color(white: 0.04)], startPoint: .top, endPoint: .bottom)
             DotGrid(spacing: 14, color: .white.opacity(0.07))
-        } else if c == .glass || s.finish == .holo {
+        } else if c == .glass || c == .frosted || s.finish == .holo || s.finish == .frost {
             LinearGradient(colors: [Color(red: 0.75, green: 0.86, blue: 1), Color(red: 1, green: 0.84, blue: 0.9), Color(red: 1, green: 0.95, blue: 0.8)], startPoint: .topLeading, endPoint: .bottomTrailing)
         } else {
             Color.white
@@ -410,6 +413,12 @@ struct WearingDock: View {
                         .frame(width: img.size.width * 0.8 / max(1, t.style.scale * 0.8), height: img.size.height * 0.8 / max(1, t.style.scale * 0.8))
                         .id(t.id)
                         .transition(.scale(scale: 0.6).combined(with: .opacity))
+                } else if let c = model.activeCape, let img = CapeCache.shared.cape(c.url)?.image("arrow") {
+                    let k = min(1.0, 26 / max(img.size.width, img.size.height))
+                    Image(nsImage: img).resizable().interpolation(.high)
+                        .frame(width: img.size.width * k, height: img.size.height * k)
+                        .id(c.id)
+                        .transition(.scale(scale: 0.6).combined(with: .opacity))
                 } else {
                     Image(systemName: "cursorarrow").font(.ui(18, .medium)).foregroundStyle(DS.sub)
                 }
@@ -418,8 +427,8 @@ struct WearingDock: View {
             .background(Circle().fill(Color.white.opacity(0.7)))
 
             VStack(alignment: .leading, spacing: 1) {
-                Text(model.active == nil ? "stock macOS cursor" : "wearing").tight(11).foregroundStyle(DS.sub)
-                Text(model.active?.name.lowercased() ?? "pick any card").tight(14, .semibold).lineLimit(1)
+                Text(model.isWearing ? "wearing" : "stock macOS cursor").tight(11).foregroundStyle(DS.sub)
+                Text(model.wearingName?.lowercased() ?? "pick any card").tight(14, .semibold).lineLimit(1)
                     .contentTransition(.interpolate)
             }
             .frame(width: 150, alignment: .leading)
@@ -435,7 +444,7 @@ struct WearingDock: View {
 
             Button { model.showStates = true } label: { Text("all 38 states") }
                 .buttonStyle(LinkStyle(color: DS.sub)).tight(12.5)
-                .disabled(model.active == nil)
+                .disabled(!model.isWearing)
 
             Toggle(isOn: Binding(get: { model.launchAtLogin }, set: { model.setLaunchAtLogin($0) })) {
                 Text("keep after restart").tight(12).foregroundStyle(DS.sub)
@@ -444,8 +453,8 @@ struct WearingDock: View {
 
             Button { model.restore() } label: { Text("restore") }
                 .buttonStyle(PillStyle(primary: false, compact: true))
-                .disabled(model.active == nil)
-                .opacity(model.active == nil ? 0.5 : 1)
+                .disabled(!model.isWearing)
+                .opacity(model.isWearing ? 1 : 0.5)
         }
         .padding(.leading, 8).padding(.trailing, 10).padding(.vertical, 8)
         .glassEffect(.regular, in: Capsule())
@@ -459,16 +468,20 @@ struct StatesSheet: View {
     @Environment(\.dismiss) var dismiss
     var body: some View {
         let t = model.active ?? Catalog.themes[0]
+        let cape = model.activeCape.flatMap { CapeCache.shared.cape($0.url) }
+        let title = (model.activeCape?.name ?? t.name).lowercased()
         VStack(alignment: .leading, spacing: 16) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(t.name.lowercased()).tight(26, .medium)
+                    Text(title).tight(26, .medium)
                     Text("every state of this look. hover one to try it.").tight(13).foregroundStyle(DS.sub)
                 }
                 Spacer()
                 Button("done") { dismiss() }.buttonStyle(PillStyle(primary: true, compact: true)).keyboardShortcut(.defaultAction)
             }
-            MacWindow(title: "\(t.name.lowercased()).cape", highlighted: true) { StatesBoard(theme: t) }
+            MacWindow(title: "\(title).cape", highlighted: true) {
+                if let cape { CapeStatesBoard(cape: cape) } else { StatesBoard(theme: t) }
+            }
         }
         .padding(24)
         .frame(width: 820)

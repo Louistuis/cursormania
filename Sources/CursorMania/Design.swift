@@ -120,18 +120,10 @@ struct MacWindow<Content: View>: View {
     var body: some View {
         VStack(spacing: 0) {
             ZStack {
-                HStack(spacing: 6) {
-                    ForEach(0..<3, id: \.self) { i in
-                        Circle()
-                            .fill(highlighted ? [Color(red: 1, green: 0.37, blue: 0.34), Color(red: 1, green: 0.74, blue: 0.18), Color(red: 0.16, green: 0.79, blue: 0.25)][i] : Color.black.opacity(dark ? 0.0 : 0.12))
-                            .overlay(Circle().strokeBorder(Color.black.opacity(0.12), lineWidth: 0.5))
-                            .frame(width: 9, height: 9)
-                    }
-                    Spacer()
-                }
                 Text(title).tight(11, .medium).foregroundStyle(dark ? Color.white.opacity(0.55) : DS.sub).lineLimit(1)
             }
             .padding(.horizontal, 10)
+            .frame(maxWidth: .infinity)
             .frame(height: 24)
             .background(dark ? Color(white: 0.11) : Color(white: 0.975))
             Rectangle().fill(dark ? Color.white.opacity(0.06) : DS.hairline).frame(height: 0.5)

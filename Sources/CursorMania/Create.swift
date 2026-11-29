@@ -149,12 +149,36 @@ private struct Steps: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 26) {
             step(1, "shape", "the body every cursor state is built on") {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 8) {
-                    ForEach(ArrowShape.allCases) { shape in
-                        OptionTile(label: shape.title, selected: s.shape == shape) {
-                            var st = s; st.shape = shape
-                            return PreviewCache.shared.image(style: st, .arrow, k: 1.9)
-                        } action: { set { $0.shape = shape } }
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(ArrowShape.groups, id: \.0) { group in
+                        VStack(alignment: .leading, spacing: 6) {
+                            caption(group.0)
+                            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 8) {
+                                ForEach(group.1) { shape in
+                                    OptionTile(label: shape.title, selected: s.shape == shape) {
+                                        var st = s; st.shape = shape
+                                        if shape == .block, st.depth == 0 { st.depth = 2 }
+                                        return PreviewCache.shared.image(style: st, .arrow, k: 1.9)
+                                    } action: { set { $0.shape = shape; if shape == .block, $0.depth == 0 { $0.depth = 2 } } }
+                                }
+                            }
+                        }
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        caption("form")
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 8) {
+                            ForEach(Form.leans, id: \.0) { item in
+                                formTile(item.0, abs(s.tilt - item.1) < 0.5) { $0.tilt = item.1 }
+                            }
+                            ForEach(Form.builds, id: \.0) { item in
+                                formTile(item.0, abs(s.width - item.1) < 0.01 && abs(s.length - item.2) < 0.01) { $0.width = item.1; $0.length = item.2 }
+                            }
+                            if s.shape.takesCorners {
+                                ForEach(Form.corners, id: \.0) { item in
+                                    formTile(item.0, s.corners == item.1) { $0.corners = item.1 }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -191,17 +215,26 @@ private struct Steps: View {
             }
 
             step(3, "finish", "what it's made of") {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 8) {
-                    ForEach(Finish.allCases) { f in
-                        OptionTile(label: f.title, selected: s.finish == f) {
-                            var st = s; st.finish = f; st.gloss = false
-                            return PreviewCache.shared.image(style: st, .arrow, k: 1.9)
-                        } action: { set { $0.finish = f; $0.gloss = false } }
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(Finish.groups, id: \.0) { group in
+                        VStack(alignment: .leading, spacing: 6) {
+                            caption(group.0)
+                            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 8) {
+                                ForEach(group.1) { f in
+                                    OptionTile(label: f.title, selected: s.finish == f && !(f == .flat && s.gloss)) {
+                                        var st = s; st.finish = f; st.gloss = false
+                                        return PreviewCache.shared.image(style: st, .arrow, k: 1.9)
+                                    } action: { set { $0.finish = f; $0.gloss = false } }
+                                }
+                                if group.1.contains(.flat) {
+                                    OptionTile(label: "glass", selected: s.gloss && s.finish == .flat) {
+                                        var st = s; st.finish = .flat; st.gloss = true; st.fill = st.fill.map { $0.alpha(0.55) }
+                                        return PreviewCache.shared.image(style: st, .arrow, k: 1.9)
+                                    } action: { set { $0.finish = .flat; $0.gloss = true; $0.fill = $0.fill.map { $0.alpha(min($0.a, 0.55)) } } }
+                                }
+                            }
+                        }
                     }
-                    OptionTile(label: "glass", selected: s.gloss && s.finish == .flat) {
-                        var st = s; st.finish = .flat; st.gloss = true; st.fill = st.fill.map { $0.alpha(0.55) }
-                        return PreviewCache.shared.image(style: st, .arrow, k: 1.9)
-                    } action: { set { $0.finish = .flat; $0.gloss = true; $0.fill = $0.fill.map { $0.alpha(min($0.a, 0.55)) } } }
                 }
             }
 
@@ -218,9 +251,23 @@ private struct Steps: View {
                     chip("regular", s.outlineWidth >= 1.05 && s.outlineWidth < 1.5) { set { $0.outlineWidth = 1.3 } }
                     chip("bold", s.outlineWidth >= 1.5) { set { $0.outlineWidth = 1.9 } }
                 }
+                HStack(spacing: 8) {
+                    Text("second rim").tight(12.5).foregroundStyle(DS.sub)
+                    chip("off", s.rim2 == nil) { set { $0.rim2 = nil } }
+                    chip("on", s.rim2 != nil) {
+                        set { st in st.rim2 = st.outline.luminance > 0.5 ? RGBA(0x111111) : .white; if st.outlineWidth == 0 { st.outlineWidth = 1.1 } }
+                    }
+                    if s.rim2 != nil {
+                        ColorPicker("", selection: Binding(get: { (s.rim2 ?? .black).color }, set: { c in set { $0.rim2 = RGBA(NSColor(c)) } }), supportsOpacity: true)
+                            .labelsHidden()
+                            .transition(.opacity.combined(with: .scale))
+                    }
+                    Spacer()
+                }
             }
 
-            step(5, "glow", "a soft light around every state") {
+            step(5, "glow and depth", "a soft light around it, or a raised 3d edge") {
+                VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 8) {
                     chip("off", s.glow == nil) { set { $0.glow = nil; if $0.shadow == 0 { $0.shadow = 0.38 } } }
                     chip("soft", s.glow != nil && s.glowRadius < 5) { set { $0.glow = $0.fill[0].alpha(0.75); $0.glowRadius = 3.5; $0.shadow = 0 } }
@@ -236,10 +283,21 @@ private struct Steps: View {
                     chip("soft", s.shadow > 0 && s.shadow < 0.5) { set { $0.shadow = 0.38 } }
                     chip("strong", s.shadow >= 0.5) { set { $0.shadow = 0.65 } }
                 }
+                HStack(spacing: 8) {
+                    Text("depth").tight(12.5).foregroundStyle(DS.sub)
+                    chip("flat", s.depth == 0) { set { $0.depth = 0 } }
+                    chip("raised", s.depth > 0 && s.depth < 1.8) { set { $0.depth = 1.2 } }
+                    chip("block", s.depth >= 1.8) { set { $0.depth = 2.4 } }
+                    Spacer()
+                    Text("pressed in").tight(12.5).foregroundStyle(DS.sub)
+                    chip("off", s.inset == 0) { set { $0.inset = 0 } }
+                    chip("on", s.inset > 0) { set { $0.inset = 0.6 } }
+                }
+                }
             }
 
             step(6, "motion", "only animated looks move. the wait spinner always spins.") {
-                HStack(spacing: 8) {
+                FlowRow(spacing: 8, lineSpacing: 8) {
                     ForEach(Motion.allCases) { m in chip(m.title, s.motion == m) { set { $0.motion = m } } }
                 }
             }
@@ -268,6 +326,17 @@ private struct Steps: View {
                         slider("glow size", Binding(get: { s.glowRadius }, set: { v in set { $0.glowRadius = v } }), 1...10, "%.0f")
                         slider("shadow", Binding(get: { s.shadow }, set: { v in set { $0.shadow = v } }), 0...0.8, "%.2f")
                         slider("size", Binding(get: { s.scale }, set: { v in set { $0.scale = v } }), 0.8...2.4, "%.2gx")
+                        slider("lean", Binding(get: { s.tilt }, set: { v in set { $0.tilt = v.rounded() } }), -40...12, "%.0f°")
+                        slider("width", Binding(get: { s.width }, set: { v in set { $0.width = v } }), 0.75...1.3, "%.2f")
+                        slider("length", Binding(get: { s.length }, set: { v in set { $0.length = v } }), 0.8...1.3, "%.2f")
+                        if s.shape.takesCorners {
+                            slider("corners", Binding(get: { s.corners ?? 0.3 }, set: { v in set { $0.corners = v } }), 0...1, "%.2f")
+                        }
+                        slider("depth", Binding(get: { s.depth }, set: { v in set { $0.depth = v } }), 0...3.5, "%.1f")
+                        slider("pressed in", Binding(get: { s.inset }, set: { v in set { $0.inset = v } }), 0...1, "%.2f")
+                        if s.rim2 != nil {
+                            slider("second rim", Binding(get: { s.rim2Width }, set: { v in set { $0.rim2Width = v } }), 0.4...2.4, "%.1f")
+                        }
                         HStack {
                             Text("badges and spinner").tight(12.5).foregroundStyle(DS.sub).frame(width: 130, alignment: .leading)
                             ColorPicker("", selection: Binding(get: { s.accent.color }, set: { c in set { $0.accent = RGBA(NSColor(c)) } })).labelsHidden()
@@ -286,6 +355,25 @@ private struct Steps: View {
     }
 
     // MARK: helpers
+
+    /// Presets for the form row: lean, build (width, length) and corners.
+    enum Form {
+        static let leans: [(String, Double)] = [("upright", 8), ("classic", 0), ("lean", -15), ("diagonal", -30)]
+        static let builds: [(String, Double, Double)] = [("slim", 0.82, 1.1), ("regular", 1, 1), ("wide", 1.15, 0.9), ("long", 0.92, 1.18), ("short", 1.06, 0.84)]
+        static let corners: [(String, Double?)] = [("own corners", nil), ("sharp", 0), ("round", 1)]
+    }
+
+    func caption(_ text: String) -> some View {
+        Text(text).tight(11.5, .medium).foregroundStyle(DS.faint)
+    }
+
+    /// A form preset as a tile showing the current body with that change.
+    func formTile(_ label: String, _ on: Bool, _ change: @escaping (inout CursorStyle) -> Void) -> some View {
+        OptionTile(label: label, selected: on) {
+            var st = s; change(&st)
+            return PreviewCache.shared.image(style: st, .arrow, k: 1.9)
+        } action: { set(change) }
+    }
 
     func set(_ change: (inout CursorStyle) -> Void) {
         var st = model.draft.style

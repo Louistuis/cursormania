@@ -1,0 +1,34 @@
+Hackneyed cursors by Richard Ferreira
+Licence: X11
+Upstream: https://gitlab.com/Enthymeme/hackneyed-x11-cursors/-/tree/0.9.3
+Converted to macOS .cape files by CursorMania's Tools/packs/build.py: the upstream
+images are rendered or resized, re-encoded as PNG and assigned to macOS cursor
+names; roles a theme has no image for reuse another of its images (rotated, for
+vertical text), as listed under "fallbacks" in index.json. Nothing is redrawn.
+
+==> hackneyed-0.9.3-LICENSE (from https://gitlab.com/Enthymeme/hackneyed-x11-cursors at 0.9.3) <==
+
+Copyright (C) Richard Ferreira
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR THE COPYRIGHT HOLDERS
+BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH
+THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Except as contained in this notice, the name(s) of the above copyright
+holders shall not be used in advertising or otherwise to promote the sale,
+use or other dealings in this Software without prior written authorization.

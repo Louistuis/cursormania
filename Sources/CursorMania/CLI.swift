@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 import ServiceManagement
 
 enum CLI {
@@ -54,6 +55,79 @@ enum CLI {
             }
             print("wrote \(dir.path)")
             return 0
+        case "--cape-info":
+            // Reads a .cape (Mousecape or ours) and says what CursorMania would wear.
+            guard let path = value(args, "--cape-info") else { return 2 }
+            do {
+                let cape = try CapeFile.load(URL(fileURLWithPath: path))
+                print("\(cape.name) by \(cape.author.isEmpty ? "unknown" : cape.author), \(cape.cursors.count) cursors, \(cape.roleCount) of \(CursorRole.all.count) states\(cape.isAnimated ? ", animated" : "")")
+                for role in CursorRole.all {
+                    if let s = cape.set(for: role) {
+                        print("  \(role.id): \(Int(s.size.width))x\(Int(s.size.height)) pt, hot \(s.hotspot.x),\(s.hotspot.y), \(s.frameCount)f, reps \(s.images.map { "\($0.width)x\($0.height)" }.joined(separator: " "))")
+                    } else {
+                        print("  \(role.id): stock macOS")
+                    }
+                }
+                return 0
+            } catch {
+                print("error: \((error as? LocalizedError)?.errorDescription ?? "\(error)")")
+                return 1
+            }
+        case "--export-cape":
+            guard let id = value(args, "--export-cape"), let t = theme(id), let i = args.firstIndex(of: "--export-cape"), i + 2 < args.count else { print("usage: --export-cape <look id> <out.cape>"); return 2 }
+            guard let data = CapeFile.from(t).data() else { return 1 }
+            do { try data.write(to: URL(fileURLWithPath: args[i + 2])) } catch { print("\(error)"); return 1 }
+            print("wrote \(args[i + 2]) (\(data.count / 1024) KB)")
+            return 0
+        case "--render-pack-cards":
+            // A card picture for every pack in a folder: the big arrow and four states,
+            // laid out like the look cards. Writes previews/<id>-card.png.
+            guard let dirPath = value(args, "--render-pack-cards") else { return 2 }
+            let dir = URL(fileURLWithPath: dirPath)
+            let files = ((try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []).filter { $0.pathExtension == "cape" }
+            return MainActor.assumeIsolated {
+                var n = 0
+                for f in files {
+                    guard let cape = try? CapeFile.load(f) else { print("skip \(f.lastPathComponent)"); continue }
+                    let out = dir.appendingPathComponent("previews/\(f.deletingPathExtension().lastPathComponent)-card.png")
+                    let r = ImageRenderer(content: CapeFigures(cape: cape, frame: 0).padding(4))
+                    r.scale = 3
+                    if let cg = r.cgImage, let data = CursorEngine.png(cg) { try? data.write(to: out); n += 1 }
+                }
+                print("wrote \(n) cards")
+                return 0
+            }
+        case "--render-cape":
+            guard let i = args.firstIndex(of: "--render-cape"), i + 2 < args.count,
+                  let cape = try? CapeFile.load(URL(fileURLWithPath: args[i + 1])) else { print("usage: --render-cape <in.cape> <out.png>"); return 2 }
+            return MainActor.assumeIsolated {
+                UIRender.write(MacWindow(title: "\(cape.name.lowercased()).cape", highlighted: true) { CapeStatesBoard(cape: cape) }.frame(width: 780), to: args[i + 2], scale: 2) ? 0 : 1
+            }
+        case "--check-library":
+            // Downloads the whole pack library (CURSORMANIA_PACKS_URL or the live site)
+            // and checks every file the way the app does, without wearing anything.
+            AppModel.persist = false
+            let sem = DispatchSemaphore(value: 0)
+            var code: Int32 = 0
+            Task.detached {
+                do {
+                    let packs = try await PackLibrary.fetch()
+                    var bad = 0, bytes = 0
+                    for p in packs {
+                        do {
+                            let data = try await PackLibrary.download(p)
+                            let cape = try CapeFile.parse(data)
+                            bytes += data.count
+                            if cape.roleCount < 30 { print("  \(p.id): only \(cape.roleCount) states") }
+                        } catch { bad += 1; print("  \(p.id): \(error)") }
+                    }
+                    print("\(packs.count) packs, \(bad) failed, \(bytes / 1_048_576) MB from \(PackLibrary.base.absoluteString)")
+                    code = bad == 0 ? 0 : 1
+                } catch { print("index: \(error)"); code = 1 }
+                sem.signal()
+            }
+            while sem.wait(timeout: .now() + 0.05) == .timedOut { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+            return code
         case "--apply":
             guard let id = value(args, "--apply"), let t = theme(id) else { print("unknown theme"); return 2 }
             let size = Double(value(args, "--size") ?? "1") ?? 1

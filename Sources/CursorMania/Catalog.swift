@@ -144,6 +144,7 @@ enum Catalog {
         ]
 
         all += more()
+        all += fresh()
 
         // Big and bold, for visibility.
         all += [
@@ -330,6 +331,366 @@ enum Catalog {
                 if $0.fill.allSatisfy({ $0.luminance > 0.7 }) { $0.outline = RGBA(0x2a2a2a); $0.outlineWidth = 1.0 }
             })
         }
+        return all
+    }
+
+    // MARK: - New bodies, materials and form factors
+
+    /// A look from a body, fill and finish, with readable defaults for rim, accent and badges.
+    private static func L(_ name: String, _ cat: ThemeCategory, _ shape: ArrowShape, _ fill: [UInt32], _ finish: Finish = .flat,
+                          _ more: (inout CursorStyle) -> Void = { _ in }) -> CursorTheme {
+        t(name, cat) { s in
+            s.shape = shape
+            s.fill = fill.map { RGBA($0) }
+            s.finish = finish
+            let lum = s.fill.map(\.luminance).reduce(0, +) / Double(s.fill.count)
+            s.accent = lum > 0.9 || lum < 0.14 ? RGBA(0x0a84ff) : (lum > 0.75 ? s.fill[0].mix(.black, 0.4) : s.fill[s.fill.count / 2])
+            if lum > 0.72 { s.outline = RGBA(0x1d1d1f); s.outlineWidth = 1.1 }
+            switch finish {
+            case .frost:
+                s.outline = lum < 0.3 ? RGBA(1, 1, 1, 0.85) : RGBA(0x1d1d1f, 0.5)
+                s.outlineWidth = 1.0; s.shadow = 0.26
+            case .neon:
+                s.outline = RGBA(0x0b0b14); s.outlineWidth = 1.0
+                s.glow = RGBA(fill[0], 0.8); s.glowRadius = 4.5; s.shadow = 0
+            case .foil, .brushed, .pearl, .marble:
+                if lum > 0.5 { s.outline = s.fill[0].mix(.black, 0.72); s.outlineWidth = 1.0 }
+            case .wood:
+                s.outline = s.fill.last!.mix(.black, 0.7); s.outlineWidth = 1.1
+            case .halftone:
+                s.outline = RGBA(0x161618); s.outlineWidth = 1.2
+            default: break
+            }
+            more(&s)
+        }
+    }
+
+    private static func glow(_ s: inout CursorStyle, _ hex: UInt32, _ r: Double = 6) {
+        s.glow = RGBA(hex, 0.95); s.glowRadius = r; s.shadow = 0
+    }
+
+    private static func fresh() -> [CursorTheme] {
+        var all: [CursorTheme] = []
+
+        // Modern: the tahoe and swoosh bodies, leaning, slimmer, rounder.
+        all += [
+            L("tahoe", .modern, .tahoe, [0x1d1d1f]),
+            L("tahoe snow", .modern, .tahoe, [0xffffff]),
+            L("tahoe blue", .modern, .tahoe, [0x0a84ff]),
+            L("tahoe sand", .modern, .tahoe, [0xd8c3a5]) { $0.outline = RGBA(0x3b2a20); $0.outlineWidth = 1.1 },
+            L("swoosh", .modern, .swoosh, [0x161618]),
+            L("swoosh white", .modern, .swoosh, [0xffffff]),
+            L("lean", .modern, .classic, [0x1d1d1f]) { $0.tilt = -18 },
+            L("lean white", .modern, .classic, [0xffffff]) { $0.tilt = -18 },
+            L("diagonal", .modern, .sleek, [0x111111]) { $0.tilt = -30 },
+            L("upright", .modern, .tahoe, [0x2c2c2e]) { $0.tilt = 8 },
+            L("soft corner", .modern, .classic, [0x2c2c2e]) { $0.corners = 0.8 },
+            L("squircle", .modern, .tahoe, [0xf5f5f7]) { $0.corners = 1 },
+            L("slim", .modern, .round, [0x111111]) { $0.width = 0.82; $0.length = 1.12 },
+            L("wide", .modern, .chunky, [0x3a3a3c]) { $0.width = 1.15; $0.length = 0.9 },
+            L("pressed", .modern, .tahoe, [0x3a3a3c]) { $0.inset = 0.7 },
+            L("studio", .modern, .swoosh, [0x48484a, 0x111111]) { $0.gloss = true },
+            L("double line", .modern, .classic, [0x111111]) { $0.rim2 = RGBA(0x111111); $0.rim2Width = 1.0 },
+            L("blade", .modern, .blade, [0x161618]),
+            L("blade white", .modern, .blade, [0xffffff]),
+        ]
+
+        // Fun bodies: one signature look for every new silhouette.
+        all += [
+            L("heart red", .bodies, .heart, [0xff2d55]),
+            L("heart blush", .bodies, .heart, [0xffc8dd]) { $0.outline = RGBA(0xb0476e); $0.outlineWidth = 1.1 },
+            L("star gold", .bodies, .star, [0xfff1b8, 0xe6b84a]) { $0.outline = RGBA(0x5c3a08); $0.outlineWidth = 1.1; $0.gloss = true },
+            L("star blue", .bodies, .star, [0x1e90ff]),
+            L("drop aqua", .bodies, .drop, [0x7fdcff, 0x0a84ff]) { $0.gloss = true },
+            L("drop ink", .bodies, .drop, [0x161618]),
+            L("gem ruby", .bodies, .gem, [0xe0115f]),
+            L("gem emerald", .bodies, .gem, [0x0fa968]),
+            L("gem sapphire", .bodies, .gem, [0x1e4fd8]),
+            L("bubble", .bodies, .bubble, [0xffffff]),
+            L("bubble blue", .bodies, .bubble, [0x0a84ff]),
+            L("quill", .bodies, .feather, [0xfffbf0]) { $0.outline = RGBA(0x2a2118) },
+            L("quill ink", .bodies, .feather, [0x1b2a6b]),
+            L("plane", .bodies, .plane, [0xffffff]),
+            L("plane sky", .bodies, .plane, [0x5ac8fa]),
+            L("rocket", .bodies, .rocket, [0xf2f2f7]) { $0.accent = RGBA(0xe5243b) },
+            L("rocket red", .bodies, .rocket, [0xe5243b]),
+            L("ghost", .bodies, .ghost, [0xffffff]),
+            L("kite", .bodies, .kite, [0xff6f61, 0xffc107]),
+            L("block", .bodies, .block, [0x1e90ff]) { $0.depth = 2.2 },
+        ]
+
+        // Frosted glass.
+        all += [
+            L("frost", .frosted, .tahoe, [0xffffff], .frost),
+            L("frost blue", .frosted, .tahoe, [0x5ac8fa], .frost),
+            L("frost pink", .frosted, .round, [0xff8fab], .frost),
+            L("frost mint", .frosted, .swoosh, [0x2fd6a3], .frost),
+            L("frost lilac", .frosted, .sleek, [0xc3a2ff], .frost),
+            L("frost smoke", .frosted, .tahoe, [0x2c2c2e], .frost),
+            L("frost amber", .frosted, .chunky, [0xffc061], .frost),
+            L("frost drop", .frosted, .drop, [0x9ad7ff], .frost),
+            L("frost dot", .frosted, .dot, [0xffffff], .frost),
+            L("frost ring", .frosted, .ring, [0xbfe9ff], .frost),
+            L("ice crystal", .frosted, .gem, [0xbfe9ff], .frost),
+            L("frost bubble", .frosted, .bubble, [0xe0c3fc], .frost),
+            L("frost heart", .frosted, .heart, [0xff8fab], .frost),
+            L("frost plane", .frosted, .plane, [0xd0f0ff], .frost),
+        ]
+
+        // Candy: translucent jelly.
+        all += [
+            L("gummy red", .candy, .round, [0xff2d55], .jelly),
+            L("gummy orange", .candy, .round, [0xff8a00], .jelly),
+            L("gummy lemon", .candy, .round, [0xffd60a], .jelly) { $0.outline = RGBA(0x7a5a00); $0.outlineWidth = 1.1 },
+            L("gummy lime", .candy, .round, [0x7ed321], .jelly),
+            L("gummy blue", .candy, .round, [0x1e90ff], .jelly),
+            L("gummy grape", .candy, .round, [0x8e44ff], .jelly),
+            L("gummy pink", .candy, .round, [0xff5fa2], .jelly),
+            L("jelly bean", .candy, .pin, [0xff6f61], .jelly),
+            L("lollipop", .candy, .dot, [0xff5fa2, 0xffd60a], .jelly),
+            L("candy heart", .candy, .heart, [0xff4b5c], .jelly),
+            L("candy star", .candy, .star, [0xffc107], .jelly),
+            L("bubblegum", .candy, .bubble, [0xff8fab], .jelly),
+            L("sour apple", .candy, .gem, [0x9be22d], .jelly),
+            L("cola", .candy, .drop, [0x8a3b12], .jelly),
+            L("peppermint", .candy, .ring, [0xff4b5c], .stripes) { $0.outline = .white },
+            L("rock candy", .candy, .gem, [0xffc3e1, 0xa1c4fd], .foil),
+            L("taffy", .candy, .chunky, [0xffb5a7], .pearl),
+        ]
+
+        // Luxury: foil, brushed metal, pearl and stone.
+        all += [
+            L("gold leaf", .luxury, .tahoe, [0xe6b84a], .foil),
+            L("rose gold leaf", .luxury, .round, [0xe8a598], .foil),
+            L("silver leaf", .luxury, .sleek, [0xc9ccd1], .foil),
+            L("brushed steel", .luxury, .tahoe, [0xb9bdc4], .brushed),
+            L("brushed gold", .luxury, .classic, [0xe6b84a], .brushed),
+            L("brushed titanium", .luxury, .swoosh, [0x8a8f8c], .brushed),
+            L("brushed black", .luxury, .tahoe, [0x3a3a3c], .brushed),
+            L("pearl", .luxury, .round, [0xffffff], .pearl),
+            L("pink pearl", .luxury, .drop, [0xffc8dd], .pearl),
+            L("carrara", .luxury, .tahoe, [0xf4f2ee, 0x7c828a], .marble),
+            L("nero", .luxury, .tahoe, [0x1d1d1f, 0xf5f5f7], .marble),
+            L("verde", .luxury, .classic, [0x1f5c3b, 0xd8f0e0], .marble),
+            L("onyx gold", .luxury, .swoosh, [0x161618, 0xe6b84a], .marble) { $0.outline = RGBA(0xe6b84a) },
+            L("rose marble", .luxury, .round, [0xfbe4d8, 0xc0806a], .marble),
+            L("gilded gem", .luxury, .gem, [0xe6b84a], .foil),
+            L("diamond", .luxury, .gem, [0xe8f6ff], .frost) { $0.outline = RGBA(0x1d1d1f, 0.75); $0.motion = .glint },
+            L("crown star", .luxury, .star, [0xf5d77a], .foil),
+            L("velvet", .luxury, .tahoe, [0x7b1e3a, 0x3a0a1c]) { $0.inset = 0.75; $0.outline = RGBA(0xf3c2b5) },
+            L("emerald cut", .luxury, .gem, [0x4cd38a], .chrome),
+        ]
+
+        // Textures: wood, denim, halftone.
+        all += [
+            L("oak", .textures, .tahoe, [0xc68642], .wood),
+            L("walnut", .textures, .classic, [0x7a4a2a, 0x3e2414], .wood) { $0.outline = RGBA(0xf6efe7) },
+            L("maple", .textures, .round, [0xe8c39a, 0xb07a48], .wood),
+            L("birch", .textures, .sleek, [0xf2e6d0, 0xc9b28a], .wood),
+            L("cherry wood", .textures, .swoosh, [0xa0482a, 0x5c2412], .wood) { $0.outline = RGBA(0xfff1e6) },
+            L("ebony", .textures, .tahoe, [0x3a2e28, 0x0f0a08], .wood) { $0.outline = RGBA(0xf6efe7) },
+            L("denim", .textures, .tahoe, [0x2b4a7a], .denim),
+            L("light wash", .textures, .round, [0x7a9cc6], .denim),
+            L("black denim", .textures, .classic, [0x2a2a2e], .denim),
+            L("pink denim", .textures, .chunky, [0xe58fb0], .denim),
+            L("linen", .textures, .sleek, [0xe9e2d0], .denim),
+            L("pop art", .textures, .tahoe, [0xffd60a, 0xe5243b], .halftone),
+            L("comic blue", .textures, .classic, [0x5ac8fa, 0x0047ab], .halftone),
+            L("newsprint", .textures, .round, [0xf4efe6, 0x1d1d1f], .halftone),
+            L("pop pink", .textures, .swoosh, [0xff8fab, 0x7f3cff], .halftone),
+            L("wood block", .textures, .block, [0xd09a5a], .wood) { $0.depth = 1.8 },
+            L("denim heart", .textures, .heart, [0x2b4a7a], .denim),
+        ]
+
+        // Y2K: shiny, bubbly, a bit much on purpose.
+        all += [
+            L("cyber chrome", .y2k, .swoosh, [0xb0c4ff], .chrome) { $0.rim2 = RGBA(0x00e5ff); $0.rim2Width = 0.9 },
+            L("butterfly", .y2k, .heart, [0xffc8dd], .pearl) { $0.rim2 = RGBA(0xff5fa2); $0.rim2Width = 0.9 },
+            L("bubble pop", .y2k, .bubble, [0x9ad7ff, 0xff8fab], .jelly),
+            L("glitter phone", .y2k, .star, [0xff7ac6, 0xc2187a], .glitter) { $0.outline = .white },
+            L("holo star", .y2k, .star, [0xf4f4ff], .holo) { $0.outline = RGBA(0x3a3a55, 0.85); $0.outlineWidth = 1.0 },
+            L("holo heart", .y2k, .heart, [0xf4f4ff], .holo) { $0.outline = RGBA(0x3a3a55, 0.85); $0.outlineWidth = 1.0 },
+            L("frosted tips", .y2k, .blade, [0x9ad7ff], .frost),
+            L("lip gloss", .y2k, .heart, [0xff5fa2], .jelly) { $0.motion = .glint },
+            L("baby pink", .y2k, .round, [0xffc8dd]) { $0.outline = .white; $0.outlineWidth = 1.2; $0.rim2 = RGBA(0xff5fa2); $0.rim2Width = 1.0 },
+            L("aqua blob", .y2k, .drop, [0x22d3ee], .jelly),
+            L("cyber", .y2k, .swoosh, [0x00f0ff, 0xff2bd6], .neon),
+            L("clear grape", .y2k, .swoosh, [0xb388ff], .frost),
+            L("silver star", .y2k, .star, [0xc8ccd2], .chrome) { $0.outline = RGBA(0x2a2d33); $0.outlineWidth = 0.9; $0.motion = .glint },
+            L("flip phone", .y2k, .bubble, [0xc0c8d8], .brushed),
+            L("dial up", .y2k, .plane, [0x5ac8fa, 0x1e3a8a], .halftone),
+            L("sparkle heart", .y2k, .heart, [0xffb3c1, 0xff2d55], .glitter) { $0.motion = .glint; $0.outline = .white },
+        ]
+
+        // Retro: beige boxes, diners and records.
+        all += [
+            L("platinum", .retro, .classic, [0xe3e3e3, 0xb4b4b4], .bevel) { $0.outline = RGBA(0x2a2a2a); $0.outlineWidth = 1.0 },
+            L("beige box", .retro, .chunky, [0xefe6cf, 0xcdbf9c], .bevel) { $0.outline = RGBA(0x5c4a32); $0.outlineWidth = 1.0 },
+            L("teal tower", .retro, .classic, [0x2ab3b3, 0x007070], .bevel) { $0.outline = RGBA(0x002a2a); $0.outlineWidth = 1.0 },
+            L("diner", .retro, .tahoe, [0xffffff], .checker) { $0.outline = RGBA(0xe5243b); $0.outlineWidth = 1.4 },
+            L("vinyl", .retro, .ring, [0x161618]) { $0.gloss = true; $0.rim2 = RGBA(0xff4b5c); $0.rim2Width = 0.8 },
+            L("cassette", .retro, .block, [0xff8a00], .stripes) { $0.depth = 1.6; $0.outline = RGBA(0x2a1600) },
+            L("groovy", .retro, .swoosh, [0xff8a00, 0xffc107, 0xc33ea0]) { $0.angle = 0 },
+            L("avocado", .retro, .round, [0x7a7d2c]) { $0.outline = RGBA(0xf6efe7) },
+            L("mustard", .retro, .chunky, [0xd4a017]) { $0.outline = RGBA(0x3b2a08); $0.outlineWidth = 1.1 },
+            L("film noir", .retro, .tahoe, [0x3a3a3c, 0x000000]) { $0.inset = 0.5 },
+            L("newsreel", .retro, .classic, [0xe8e2d0, 0x2a2a2a], .halftone),
+            L("jukebox", .retro, .tahoe, [0xff4b5c, 0xffc107], .neon),
+            L("typewriter", .retro, .block, [0x3a3a3c], .brushed) { $0.depth = 1.6; $0.outline = .white },
+            L("pastel 80s", .retro, .plane, [0xff8fab, 0x5ac8fa]),
+            L("neon motel", .retro, .kite, [0xff2bd6], .neon),
+            L("polaroid", .retro, .bubble, [0xfaf8f2]) { $0.inset = 0.3 },
+        ]
+
+        // Gamer: sharp bodies, rgb and glow.
+        all += [
+            L("rgb", .gamer, .tahoe, [0x0b0b14]) { $0.motion = .rim; $0.outlineWidth = 1.5; glow(&$0, 0xff2bd6, 5) },
+            L("rgb blade", .gamer, .blade, [0x0b0b14]) { $0.motion = .rim; $0.outlineWidth = 1.5; glow(&$0, 0x00f0ff, 5) },
+            L("toxic", .gamer, .blade, [0x0b0b14]) { $0.outline = RGBA(0x9be22d); $0.outlineWidth = 1.5; glow(&$0, 0x9be22d) },
+            L("plasma", .gamer, .swoosh, [0xff2bd6, 0x2f6bff], .neon),
+            L("sniper", .gamer, .needle, [0xff1f3d]) { $0.outline = RGBA(0x0b0b14); $0.outlineWidth = 1.2 },
+            L("carbon blade", .gamer, .blade, [0x2a2a2e], .carbon) { $0.outline = RGBA(0xff1f3d); $0.outlineWidth = 1.3 },
+            L("stealth", .gamer, .kite, [0x1d1d1f]) { $0.outline = RGBA(0xa8a8b0); $0.inset = 0.6 },
+            L("energy", .gamer, .swoosh, [0x0b0b14]) { $0.outline = RGBA(0x00f0ff); $0.outlineWidth = 1.5; $0.motion = .pulse; glow(&$0, 0x00f0ff) },
+            L("lava", .gamer, .swoosh, [0xffe259, 0xff7a00, 0xe52d27]) { $0.outline = RGBA(0x2a0600); $0.outlineWidth = 1.1; glow(&$0, 0xff5a00, 5) },
+            L("frost blade", .gamer, .blade, [0x9ad7ff], .frost) { glow(&$0, 0x9ad7ff, 4) },
+            L("dragon", .gamer, .gem, [0x8a0020, 0xff2d55]) { $0.outline = RGBA(0xffd0d8); glow(&$0, 0xff2d55, 5) },
+            L("victory", .gamer, .star, [0xf5d77a], .foil) { $0.motion = .glint },
+            L("boss", .gamer, .block, [0xe5243b]) { $0.depth = 2.4; $0.outline = RGBA(0x111111); $0.outlineWidth = 1.5 },
+            L("hex", .gamer, .gem, [0x14306b], .carbon) { $0.outline = RGBA(0x5ac8fa) },
+            L("ion", .gamer, .plane, [0x00f0ff], .neon),
+            L("nitro", .gamer, .rocket, [0x161618]) { $0.outline = RGBA(0xff7b00); $0.outlineWidth = 1.3; glow(&$0, 0xff7b00, 5) },
+        ]
+
+        // Cute: ghosts, hearts, bubbles.
+        all += [
+            L("boo", .cute, .ghost, [0xfaf8ff]) { $0.outline = RGBA(0x3a3a8a); $0.outlineWidth = 1.1 },
+            L("boo pink", .cute, .ghost, [0xffc8dd]) { $0.outline = RGBA(0x8a3a5c); $0.outlineWidth = 1.1 },
+            L("boo mint", .cute, .ghost, [0xb8f2e6]) { $0.outline = RGBA(0x1f6b5c); $0.outlineWidth = 1.1 },
+            L("night boo", .cute, .ghost, [0x2c2c2e]) { glow(&$0, 0xc3a2ff, 4) },
+            L("love", .cute, .heart, [0xff5fa2]),
+            L("crush", .cute, .heart, [0xffc3e1, 0xff5fa2], .jelly),
+            L("wish", .cute, .star, [0xfff3b0]) { $0.outline = RGBA(0x8a6a00); $0.outlineWidth = 1.1 },
+            L("twinkle", .cute, .star, [0xffd60a]) { $0.motion = .glint; $0.outline = RGBA(0x5c3a08); $0.outlineWidth = 1.1 },
+            L("chatter", .cute, .bubble, [0xc3c7ff]) { $0.outline = RGBA(0x3a3a8a); $0.outlineWidth = 1.1 },
+            L("secret note", .cute, .bubble, [0xffd6c2]) { $0.outline = RGBA(0x8a4a2a); $0.outlineWidth = 1.1 },
+            L("paper boat", .cute, .plane, [0xfde2e4]) { $0.outline = RGBA(0x9a4a5a); $0.outlineWidth = 1.1 },
+            L("dewdrop", .cute, .drop, [0xbde0fe], .jelly),
+            L("petal", .cute, .drop, [0xffb5c8], .pearl),
+            L("sprinkles", .cute, .pin, [0xff8fab], .glitter) { $0.outline = .white },
+            L("bunny", .cute, .round, [0xffffff]) { $0.rim2 = RGBA(0xffc8dd); $0.rim2Width = 1.3 },
+            L("marshmallow", .cute, .chunky, [0xfff6f9]) { $0.corners = 1; $0.inset = 0.25; $0.outline = RGBA(0xc99ab0) },
+            L("gumdrop", .cute, .kite, [0xc061e0], .jelly),
+        ]
+
+        // Nature.
+        all += [
+            L("fern", .nature, .feather, [0x2fbf4a]),
+            L("autumn leaf", .nature, .feather, [0xffb347, 0xe5243b]),
+            L("rain", .nature, .drop, [0x5ac8fa], .jelly),
+            L("dew", .nature, .drop, [0xbfe9ff], .frost),
+            L("moss", .nature, .round, [0x4f7a3a]) { $0.outline = RGBA(0xe6f5d6) },
+            L("sunflower", .nature, .star, [0xffc107]) { $0.outline = RGBA(0x5c3a21); $0.outlineWidth = 1.2 },
+            L("coral reef", .nature, .kite, [0xff6f61, 0xffb5a7]),
+            L("tide", .nature, .swoosh, [0x2e3192, 0x1bffff]),
+            L("sea glass", .nature, .gem, [0x6fd6c2], .frost),
+            L("driftwood", .nature, .tahoe, [0xb9a58a, 0x7a6a55], .wood),
+            L("bamboo", .nature, .needle, [0xd8c36a, 0x8a7a2a], .wood),
+            L("pebble", .nature, .drop, [0x9e9a94, 0x5c5a56], .marble),
+            L("blossom", .nature, .heart, [0xffc8dd], .pearl),
+            L("honey", .nature, .drop, [0xffb000], .jelly),
+            L("forest", .nature, .tahoe, [0x1f5c3b, 0x71b280]),
+            L("sunrise", .nature, .plane, [0xffd3a5, 0xfd6585]),
+            L("thunder", .nature, .blade, [0xffd60a]) { $0.outline = RGBA(0x1d1d1f); $0.outlineWidth = 1.2 },
+        ]
+
+        // Space.
+        all += [
+            L("launch", .space, .rocket, [0xe5e5ea]) { $0.accent = RGBA(0xff7b00) },
+            L("red rocket", .space, .rocket, [0xe5243b, 0x8a0020]),
+            L("nebula", .space, .tahoe, [0xff2bd6, 0x7f5cff, 0x00d4ff], .aurora) { $0.motion = .spin },
+            L("northern lights", .space, .swoosh, [0x43e97b, 0x38f9d7, 0x7f5cff], .aurora) { $0.motion = .spin },
+            L("galaxy star", .space, .star, [0x0f0c29, 0x302b63, 0xc471ed], .glitter) { $0.outline = .white },
+            L("comet", .space, .blade, [0xffffff, 0x9ad7ff]) { $0.outline = RGBA(0x0b2a4a); $0.outlineWidth = 1.0; glow(&$0, 0x5ac8fa, 5) },
+            L("supernova", .space, .star, [0xffe259, 0xff7a00]) { $0.outline = RGBA(0x2a0600); $0.outlineWidth = 1.0; glow(&$0, 0xff7a00, 6) },
+            L("black hole", .space, .ring, [0x0b0b14]) { $0.outline = RGBA(0x7f5cff); $0.outlineWidth = 1.3; $0.motion = .spin; glow(&$0, 0x7f5cff, 5) },
+            L("orbit", .space, .dot, [0xf2f2f7]) { $0.motion = .spin },
+            L("moonstone", .space, .drop, [0xdfe3ea], .pearl),
+            L("mars", .space, .round, [0xe2725b, 0x8a3b12]),
+            L("saturn", .space, .ring, [0xf3c38b, 0xc68642]) { $0.motion = .spin; $0.outline = RGBA(0x3a2410); $0.outlineWidth = 1.0 },
+            L("starfield", .space, .kite, [0x0f0c29, 0x302b63], .glitter),
+            L("alien", .space, .ghost, [0x9be22d]) { $0.outline = RGBA(0x0b2a00); $0.outlineWidth = 1.1; glow(&$0, 0x9be22d, 4) },
+            L("star sailor", .space, .plane, [0x7f5cff, 0x00d4ff, 0xff2bd6], .aurora),
+            L("deep space", .space, .tahoe, [0x0f0c29, 0x302b63, 0xc471ed]) { $0.motion = .glint },
+            L("moon dust", .space, .tahoe, [0x8e8e93], .foil),
+        ]
+
+        // New members for the existing shelves.
+        all += [
+            L("glass heart", .glass, .heart, [0xffb3c7]) { $0.fill = [RGBA(0xffb3c7, 0.7), RGBA(0xffb3c7, 0.35)]; $0.gloss = true; $0.outline = RGBA(0x1d1d1f, 0.55); $0.outlineWidth = 1.0 },
+            L("glass star", .glass, .star, [0xbfe9ff]) { $0.fill = [RGBA(0xbfe9ff, 0.7), RGBA(0xbfe9ff, 0.35)]; $0.gloss = true; $0.outline = RGBA(0x1d1d1f, 0.55); $0.outlineWidth = 1.0 },
+            L("glass tahoe", .glass, .tahoe, [0xffffff]) { $0.fill = [RGBA(1, 1, 1, 0.62), RGBA(1, 1, 1, 0.27)]; $0.gloss = true; $0.outline = RGBA(0x1d1d1f, 0.55); $0.outlineWidth = 1.0 },
+
+            L("tube pink", .neon, .tahoe, [0xff2bd6], .neon),
+            L("tube cyan", .neon, .swoosh, [0x00f0ff], .neon),
+            L("tube lime", .neon, .sleek, [0xb6ff00], .neon),
+            L("neon heart", .neon, .heart, [0xff2d55], .neon),
+            L("neon star", .neon, .star, [0xffd60a], .neon),
+            L("neon ghost", .neon, .ghost, [0x9d4dff], .neon),
+
+            L("spin ring", .animated, .ring, [0x1d1d1f]) { $0.motion = .spin; $0.outline = RGBA(1, 1, 1, 0.95); $0.outlineWidth = 1 },
+            L("spin dot", .animated, .dot, [0x0a84ff]) { $0.motion = .spin },
+            L("twinkle gold", .animated, .tahoe, [0xfff1b8, 0xe6b84a, 0x9c6b12]) { $0.motion = .glint; $0.outline = RGBA(0x2a2118, 0.9); $0.outlineWidth = 1 },
+            L("wobble", .animated, .tahoe, [0xff5fa2]) { $0.motion = .wobble },
+            L("rainbow rim", .animated, .classic, [0x111111]) { $0.motion = .rim; $0.outlineWidth = 1.6 },
+            L("rainbow rim dot", .animated, .dot, [0x111111]) { $0.motion = .rim; $0.outlineWidth = 1.6 },
+            L("aurora drift", .animated, .round, [0x43e97b, 0x7f5cff, 0x00d4ff], .aurora) { $0.motion = .breathe },
+            L("twinkle snow", .animated, .swoosh, [0xffffff]) { $0.motion = .glint; $0.outline = RGBA(0x1d1d1f) },
+            L("spinning gradient", .animated, .chunky, [0xff3b6b, 0xffb02e, 0x2fd6a3]) { $0.motion = .spin },
+            L("wobble ghost", .animated, .ghost, [0xffffff]) { $0.motion = .wobble },
+
+            L("aqua gem", .aqua, .gem, [0x9fd3ff, 0x2a86ff], .bevel) { $0.outline = RGBA(0x0a2a66); $0.outlineWidth = 1.0 },
+            L("aqua heart", .aqua, .heart, [0xffb3c1, 0xff2d55], .bevel) { $0.outline = RGBA(0x66001a); $0.outlineWidth = 1.0 },
+            L("aqua drop", .aqua, .drop, [0xbdfbe6, 0x16c79a], .bevel) { $0.outline = RGBA(0x064a38); $0.outlineWidth = 1.0 },
+            L("aqua tahoe", .aqua, .tahoe, [0xd6d9de, 0x6b717c], .bevel) { $0.outline = RGBA(0x24272c); $0.outlineWidth = 1.0 },
+
+            L("polka heart", .pattern, .heart, [0xe5243b], .dots),
+            L("checker block", .pattern, .block, [0xffffff], .checker) { $0.depth = 1.8 },
+            L("stripe kite", .pattern, .kite, [0x1b2a6b], .stripes),
+            L("carbon gem", .pattern, .gem, [0x2a2a2e], .carbon) { $0.outline = RGBA(0xd0d0d0) },
+
+            L("line heart", .outline, .heart, [0xff3aa6], .hollow) { $0.outlineWidth = 1.0 },
+            L("line star", .outline, .star, [0xffd60a], .hollow) { $0.outlineWidth = 1.0 },
+            L("line ghost", .outline, .ghost, [0xffffff], .hollow) { $0.outline = RGBA(0x1d1d1f, 0.9); $0.outlineWidth = 1.0 },
+            L("line tahoe", .outline, .tahoe, [0x1e90ff], .hollow) { $0.outlineWidth = 1.0 },
+
+            L("dot frost", .dots, .dot, [0xbde0fe], .frost),
+            L("dot jelly", .dots, .dot, [0xff5fa2], .jelly),
+            L("dot pearl", .dots, .dot, [0xffffff], .pearl),
+            L("ring tube", .dots, .ring, [0x00f0ff], .neon),
+
+            L("xl tahoe", .bold, .tahoe, [0x111111]) { $0.scale = 1.6; $0.outlineWidth = 1.5 },
+            L("xl block", .bold, .block, [0xffe600]) { $0.scale = 1.6; $0.depth = 2; $0.outline = .black; $0.outlineWidth = 1.5 },
+            L("xl heart", .bold, .heart, [0xff1fa8]) { $0.scale = 1.6; $0.outlineWidth = 1.5 },
+
+            L("chrome star", .chrome, .star, [0xc8ccd2], .chrome) { $0.outline = RGBA(0x2a2d33); $0.outlineWidth = 0.9 },
+            L("chrome rocket", .chrome, .rocket, [0xc8ccd2], .chrome) { $0.outline = RGBA(0x2a2d33); $0.outlineWidth = 0.9 },
+            L("holo gem", .chrome, .gem, [0xf4f4ff], .holo) { $0.outline = RGBA(0x3a3a55, 0.85); $0.outlineWidth = 1.0 },
+            L("holo ghost", .chrome, .ghost, [0xf4f4ff], .holo) { $0.outline = RGBA(0x3a3a55, 0.85); $0.outlineWidth = 1.0 },
+
+            L("glitter heart", .sparkle, .heart, [0xff7ac6, 0xc2187a], .glitter) { $0.outline = .white },
+            L("glitter ghost", .sparkle, .ghost, [0xb9bdc4, 0x5d636c], .glitter) { $0.outline = RGBA(0x1d1d1f) },
+            L("glitter star", .sparkle, .star, [0xffe082, 0xc8901a], .glitter) { $0.outline = RGBA(0x3a2a08) },
+
+            L("blush heart", .pastel, .heart, [0xffc8dd]) { $0.outline = RGBA(0xffc8dd).mix(.black, 0.62); $0.shadow = 0.25 },
+            L("butter star", .pastel, .star, [0xfff3b0]) { $0.outline = RGBA(0xfff3b0).mix(.black, 0.62); $0.shadow = 0.25 },
+            L("lilac ghost", .pastel, .ghost, [0xe0c3fc]) { $0.outline = RGBA(0xe0c3fc).mix(.black, 0.62); $0.shadow = 0.25 },
+            L("seafoam bubble", .pastel, .bubble, [0xb8f2e6]) { $0.outline = RGBA(0xb8f2e6).mix(.black, 0.62); $0.shadow = 0.25 },
+
+            L("gold star", .metal, .star, [0xfff1b8, 0xe6b84a, 0x9c6b12, 0xf5d77a]) { $0.angle = 70; $0.gloss = true; $0.outline = RGBA(0x2a2118, 0.9); $0.outlineWidth = 1.0 },
+            L("silver rocket", .metal, .rocket, [0xffffff, 0xc9ccd1, 0x7c828a, 0xe8eaed]) { $0.angle = 70; $0.gloss = true; $0.outline = RGBA(0x2a2118, 0.9); $0.outlineWidth = 1.0 },
+            L("bronze gem", .metal, .gem, [0xf3c38b, 0xb87333, 0x6b3d17, 0xd8955a]) { $0.angle = 70; $0.gloss = true; $0.outline = RGBA(0x2a2118, 0.9); $0.outlineWidth = 1.0 },
+        ]
         return all
     }
 }
